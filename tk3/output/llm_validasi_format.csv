@@ -1,0 +1,6 @@
+model,effort,prompt,putaran,n,valid_percobaan_1,diulang,valid_setelah_ulang,tetap_tidak_valid,jenis_masalah
+claude-opus-5-5,medium,zero,1,181,181,0,0,0,-
+claude-opus-5-5,medium,few,1,181,181,0,0,0,-
+claude-opus-5-5,medium,zero_balik,1,181,181,0,0,0,-
+claude-opus-5-5,medium,zero,2,181,181,0,0,0,-
+claude-opus-5-5,medium,few,2,181,181,0,0,0,-

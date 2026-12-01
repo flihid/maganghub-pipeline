@@ -1,0 +1,4 @@
+periode,n_negatif,n_netral,n_positif,n,pct_negatif,pct_netral,pct_positif,negatif_ci_bawah,negatif_ci_atas
+Periode 1,1218,453,501,2172,56.1,20.9,23.1,54.0,58.2
+Periode 2,486,178,222,886,54.9,20.1,25.1,51.6,58.1
+Periode 3,442,293,155,890,49.7,32.9,17.4,46.4,52.9

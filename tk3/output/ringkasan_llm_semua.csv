@@ -1,0 +1,2 @@
+model,effort,prompt,n_post,n_dari_data_uji,ukuran_batch,diulang,tetap_tidak_valid,n_positif,n_netral,n_negatif,versi_cli,mulai,selesai
+claude-opus-5-5,medium,few,3948,181,20,0,0,1118,1083,1747,2.1.281,2026-12-01T22:18:47+07:00,2026-12-01T22:28:04+07:00

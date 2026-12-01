@@ -1,14 +1,14 @@
 konfig,topic_id,nama,status
-leaf_80_reduksi,0,Reaksi umum dan harapan lolos,usulan
-leaf_80_reduksi,1,"Gaji, perusahaan, dan peluang kerja",usulan
-leaf_80_reduksi,2,Kendala web dan verifikasi akun,usulan
-leaf_80_reduksi,3,Wawancara dan rekrutmen,usulan
-leaf_80_reduksi,4,Cerita dan reaksi seputar kelolosan,usulan
-leaf_80_reduksi,5,Minat dan info antarbatch,usulan
-leaf_80_reduksi,6,Syarat kelulusan dan data PDDikti,usulan
-leaf_80_reduksi,7,Informasi dan promosi program,usulan
-leaf_80_reduksi,8,Pengalaman kerja dan kondisi lulusan baru,usulan
-leaf_80_reduksi,9,Menunggu pengumuman dan kabar,usulan
-leaf_80_reduksi,10,Pencairan uang saku,usulan
-leaf_80_reduksi,11,Doa dan harapan diterima,usulan
-leaf_80_reduksi,12,Doa lolos dalam batch tertentu,usulan
+leaf_80_reduksi,0,Reaksi umum dan harapan lolos,final
+leaf_80_reduksi,1,"Gaji, perusahaan, dan peluang kerja",final
+leaf_80_reduksi,2,Kendala web dan verifikasi akun,final
+leaf_80_reduksi,3,Wawancara dan rekrutmen,final
+leaf_80_reduksi,4,Cerita dan reaksi seputar kelolosan,final
+leaf_80_reduksi,5,Minat dan info antarbatch,final
+leaf_80_reduksi,6,"Syarat kelulusan, PDDikti, dan tanya alumni",final
+leaf_80_reduksi,7,Informasi dan promosi program,final
+leaf_80_reduksi,8,Pengalaman kerja dan kondisi lulusan baru,final
+leaf_80_reduksi,9,Campuran: menunggu kabar dan keluhan proses,final
+leaf_80_reduksi,10,Pencairan uang saku,final
+leaf_80_reduksi,11,Doa dan harapan diterima,final
+leaf_80_reduksi,12,Doa lolos dalam batch tertentu,final

@@ -1,0 +1,4 @@
+uji,n,chi2,dof,p,cramers_v,pct_sel_harapan_lt5,harapan_min,syarat_terpenuhi,p_holm
+topic_id x periode,3138,370.21,24,9.48228790000694e-64,0.243,0.0,27.52,True,1.896457580001388e-63
+label_final x periode,3948,64.67,4,3.0127061242221926e-13,0.091,0.0,243.04,True,3.0127061242221926e-13
+topic_id x label_final,3138,786.27,24,1.6434420553473195e-150,0.354,0.0,31.08,True,4.930326166041959e-150

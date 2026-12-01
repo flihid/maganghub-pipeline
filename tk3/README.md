@@ -5,9 +5,10 @@ hanya membaca hasil TK2 di `data/processed/preprocess_20261026_3067bfd95e/` dan 
 ulang pengumpulan maupun *preprocessing*. Aturan membaca data ada di
 [README utama](../README.md).
 
-**Status 1 Desember 2026:** dataset final dan *descriptive analytics* selesai.
-`output/dataset_final.csv` sudah dikunci dengan **3.948 post**. Pemodelan topik, klasifikasi
-sentimen, dan evaluasinya belum ada di folder ini.
+**Status 1 Desember 2026:** dataset final (**3.948 post**), *descriptive analytics*, pemodelan topik,
+klasifikasi sentimen, evaluasi, dan perbandingan metode selesai. Hasil akhirnya ada di
+[bagian 9](#9-hasil-akhir-dan-perbandingan-metode). Konfirmasi proses pelabelan masih diperlukan
+sebelum skor Claude dilaporkan sebagai akurasi terhadap label manusia.
 
 ## 1. Struktur
 
@@ -65,11 +66,14 @@ Urutan seluruh TK3:
 | Urutan | Analisis | Perintah | Butuh | Status |
 |---:|---|---|---|---|
 | 1 | Dataset final dan deskriptif | `python tk3/01_data_deskriptif.py` | berkas TK2, `pengecualian.csv` | selesai |
-| 2 | Topik dan sentimen | `tk3/02_topik.py`, `tk3/03_sentimen.py` | `dataset_final.csv` | belum |
-| 3 | Gabungan hasil | `tk3/04_gabung.py` | keluaran langkah 2 | belum |
-| 4 | Evaluasi | `tk3/05_evaluasi.py` (lihat [bagian 8](#8-evaluasi-05_evaluasipy)) | label manual, keluaran langkah 2 | sebagian |
+| 2 | Topik dan sentimen | `tk3/02_topik.py`, `tk3/03_sentimen.py` | `dataset_final.csv` | selesai |
+| 3 | Gabungan hasil | `tk3/04_gabung.py` | keluaran langkah 2, model terpilih | selesai |
+| 4 | Evaluasi | `tk3/05_evaluasi.py` (lihat [bagian 8](#8-evaluasi-05_evaluasipy)) | label manual, keluaran langkah 2 | selesai |
+| 5 | Perbandingan sentimen | `tk3/06_banding_sentimen.py`, `tk3/07_llm_sentimen.py` | label manual, sumber di bagian 9 | selesai |
+| 6 | Perbandingan topik | `tk3/08_banding_topik.py` | `topik_per_post.csv` | selesai |
+| 7 | Analisis temporal | `tk3/09_temporal.py` | `hasil_gabungan.csv` | selesai |
 
-Baris 2 sampai 4 dilengkapi beserta konfigurasi modelnya setelah analisis selesai.
+Konfigurasi, urutan perintah lengkap, dan hasilnya ada di [bagian 9](#9-hasil-akhir-dan-perbandingan-metode).
 
 ## 3. Dataset final
 
@@ -261,8 +265,9 @@ kata itu khas untuk periode tersebut.
 
 ## 6. Keputusan yang masih terbuka
 
-Dua keputusan berikut sengaja dibiarkan terbuka. Datanya sudah tersedia, dan keputusan diambil
-setelah melihat hasil topik dan sentimen.
+Butir 1 masih perlu diputuskan, dan dampaknya belum diuji. Untuk butir 2, post berhashtag kampanye
+dan akun *menfess* sudah diuji dalam analisis sensitivitas (bagian 9). Tiga akun informasi belum
+diuji secara terpisah. Dataset akhir belum diubah.
 
 1. **Mempertahankan pengecualian akun lembaga selain bank (160 post).** Rencana awal hanya
    mengeluarkan akun layanan bank. Akun pemerintah, media, dan organisasi ikut dikeluarkan karena
@@ -365,8 +370,9 @@ Metrik dihitung pada 181 post berlabel final positif, netral, atau negatif; 11 `
 | **B: `w11wo/indonesian-roberta-base-sentiment-classifier`** | **0,666** | **0,702** | **0,786** | 0,720 | 0,865 | 0,574 | 0,639 |
 | Baseline (selalu negatif) | 0,220 | 0,492 | 0,659 | 0,492 | 1,000 | 0 | 0 |
 
-Model B dipilih karena macro-F1-nya tertinggi, di atas batas kerja tim 0,60, dan mengungguli
-baseline. Cara membacanya:
+Dari perbandingan awal A, B, dan baseline, model B dipilih karena macro-F1-nya tertinggi dan di
+atas batas kerja tim 0,60. **Hasil utama kemudian diganti ke Claude** setelah lebih banyak metode
+dibandingkan (bagian 9). Cara membaca hasil model B:
 
 - **B cenderung memberi label negatif.** Pada sampel, B memprediksi 107 post negatif dari 89 yang
   negatif menurut label manual (precision negatif 0,72); 13 post positif dan 17 post netral
@@ -423,6 +429,189 @@ Yang cocok berasal dari 79 post unik. Pola `penuh_waktu` paling sering salah tan
 169), sedangkan hampir semua kandidat eksploitasi memang membahas isu itu. Post tanpa kata kunci
 tidak diperiksa, jadi angka ini **bukan prevalensi isu**. Post yang cocok menunjukkan persepsi
 atau klaim, bukan bukti bahwa substitusi atau eksploitasi terjadi.
+
+## 9. Hasil akhir dan perbandingan metode
+
+### Menjalankan
+
+Jalankan dari root repo setelah memasang `requirements-tk3.txt`. Diuji di Windows dengan Python
+3.11.9. Langkah LLM membutuhkan Claude Code CLI yang sudah login.
+
+```powershell
+python -X utf8 tk3/02_topik.py coba --final
+python -X utf8 tk3/02_topik.py pilih --konfig leaf_80_reduksi --final
+python -X utf8 tk3/03_sentimen.py --final
+python -X utf8 tk3/06_banding_sentimen.py prediksi
+python -X utf8 tk3/07_llm_sentimen.py jalankan --model opus --izinkan-kirim   # 181 post uji
+python -X utf8 tk3/07_llm_sentimen.py validasi
+python -X utf8 tk3/06_banding_sentimen.py evaluasi
+python -X utf8 tk3/07_llm_sentimen.py semua --model opus --izinkan-kirim      # 3.767 post lainnya
+python -X utf8 tk3/07_llm_sentimen.py rekap-semua --model opus
+python -X utf8 tk3/04_gabung.py --final               # pembanding model A dan B
+python -X utf8 tk3/04_gabung.py --model llm --final   # hasil utama; jalankan setelah baris di atas
+python -X utf8 tk3/08_banding_topik.py
+python -X utf8 tk3/09_temporal.py
+```
+
+Perintah dengan `--izinkan-kirim` **mengirim teks post ke Anthropic**. Skrip berhenti mengirim
+permintaan baru jika pemakaian langganan mencapai `BATAS_KUOTA` atau tidak terbaca. Hasil yang
+sudah selesai tersimpan, jadi perintah yang sama bisa melanjutkan sisanya.
+
+`06_banding_sentimen.py prediksi` membutuhkan tiga file di `tk3/lokal/sumber/`. Skrip memeriksa
+awalan SHA-256 ketiganya.
+
+| Simpan sebagai | Sumber |
+|---|---|
+| `inset_positive.tsv`, `inset_negative.tsv` | `positive.tsv` dan `negative.tsv` dari [fajri91/InSet](https://github.com/fajri91/InSet), commit `9cb9d2971c57` |
+| `smsa_train.tsv` | `dataset/smsa_doc-sentiment-prosa/train_preprocess.tsv` dari [IndoNLP/indonlu](https://github.com/IndoNLP/indonlu), commit `ce728f6926a3` |
+
+### Konfigurasi akhir
+
+| Bagian | Konfigurasi |
+|---|---|
+| Embedding | `paraphrase-multilingual-MiniLM-L12-v2` pada `text_embedding`, dinormalisasi, maksimal 128 token |
+| UMAP | `n_neighbors=15`, `n_components=5`, `min_dist=0.0`, `metric=cosine`, `random_state=42` |
+| HDBSCAN | `leaf`, `min_cluster_size=80`, `min_samples=5` |
+| Outlier | `reduce_outliers(strategy="c-tf-idf", threshold=0.1)`; tersisa 810 post (20,5%) |
+| Kata topik | Unigram dan bigram dari `text_topic_repr` yang muncul di minimal 2 **post**; tiga kata kueri dibuang |
+| Sentimen (hasil utama) | `claude-opus-5-5`, prompt *few-shot*, effort `medium`, maksimal 20 post per permintaan |
+| Sentimen (pembanding) | Model A dan B pada `text_sentiment`, maksimal 256 token; hasilnya di `model_a/` dan `model_b/` |
+
+Batas minimal 2 post dihitung sebelum BERTopic dijalankan, bukan per topik. Dari 15 setelan,
+`leaf_80_reduksi` memiliki NPMI tertinggi di antara tujuh setelan yang memenuhi patokan kerja dan
+dinilai manual.
+
+### Hasil RQ2 dan RQ3
+
+Hasil utama memakai prediksi Claude Opus 5.5 *few-shot* untuk 3.948 post: 44,3% negatif, 27,4%
+netral, dan 28,3% positif. Sentimen negatif tidak sama dengan menolak program. Model B, pilihan pada
+evaluasi awal (bagian 8), diganti karena macro-F1 Claude lebih tinggi.
+
+| Topik dengan prediksi negatif tertinggi | n | Negatif | Interval Wilson 95% |
+|---|---:|---:|---|
+| T10: Pencairan uang saku (campuran) | 123 | 57,7% | 48,9–66,1% |
+| T1: Gaji, perusahaan, dan peluang kerja | 396 | 57,3% | 52,4–62,1% |
+| T8: Pengalaman kerja dan kondisi lulusan baru | 167 | 56,9% | 49,3–64,2% |
+| T2: Kendala web dan verifikasi akun | 390 | 56,4% | 51,5–61,2% |
+
+Proporsinya berdekatan dan intervalnya tumpang tindih, jadi tidak ada satu topik yang jelas paling
+negatif. Keempatnya tetap di posisi empat teratas pada semua skenario sensitivitas, tetapi urutannya
+berubah.
+
+| Periode | n | Negatif | Interval Wilson 95% | Netral | Positif |
+|---|---:|---:|---|---:|---:|
+| Periode 1 | 2.172 | 44,0% | 41,9–46,1% | 26,5% | 29,5% |
+| Periode 2 | 886 | **48,0%** | 44,7–51,3% | 20,4% | 31,6% |
+| Periode 3 | 890 | 41,1% | 37,9–44,4% | 36,6% | 22,2% |
+
+Periode 2 cenderung tertinggi, tetapi intervalnya tumpang tindih dengan Periode 1. Hubungan sentimen
+dan periode lemah (Cramér's V 0,091). Nilainya 0,243 untuk topik × periode dan 0,354 untuk topik ×
+sentimen. Semua p Holm < 0,001, tetapi ujinya eksploratif karena satu penulis bisa memiliki beberapa
+post. T10 naik dari 1,1% ke 1,9%, lalu 9,3%. Pada model B, urutan topik berbeda dan Periode 1
+tertinggi, jadi **temuan sentimen bergantung pada pilihan model**.
+
+### Perbandingan metode sentimen
+
+Semua metode diuji pada 181 post yang sama dan tidak disetel pada data uji. Interval memakai 2.000
+*bootstrap*. Perbedaan dengan model B, pilihan pada evaluasi awal, diuji dengan McNemar eksak dan
+koreksi Holm.
+
+| Pendekatan | Metode | Macro-F1 | Interval 95% | Accuracy | p Holm vs B |
+|---|---|---:|---|---:|---:|
+| LLM | Claude Opus 5.5 *few-shot* | **0,955** | 0,923–0,982 | 0,956 | < 0,001 |
+| LLM | Claude Opus 5.5 *zero-shot* | 0,942 | 0,907–0,971 | 0,939 | < 0,001 |
+| *Deep learning* | RoBERTa Indonesia (model B) | 0,666 | 0,589–0,736 | 0,702 | – |
+| *Deep learning* | IndoBERT (model A) | 0,596 | 0,519–0,669 | 0,630 | 0,173 |
+| ML, label tim | TF-IDF + Logistic Regression, 5-fold | 0,592 | 0,516–0,668 | 0,619 | 0,173 |
+| Embedding + ML, label tim | MiniLM beku + Logistic Regression, 5-fold | 0,580 | 0,502–0,654 | 0,597 | 0,134 |
+| ML, SmSA | TF-IDF + Linear SVM | 0,495 | 0,413–0,574 | 0,569 | 0,004 |
+| ML, SmSA | BoW + Logistic Regression | 0,481 | 0,405–0,553 | 0,547 | 0,002 |
+| ML, SmSA | TF-IDF + Logistic Regression | 0,403 | 0,340–0,471 | 0,519 | < 0,001 |
+| *Rule-based* | Leksikon InSet + negasi | 0,379 | 0,312–0,442 | 0,481 | < 0,001 |
+| Embedding + ML, SmSA | MiniLM beku + Logistic Regression | 0,356 | 0,297–0,416 | 0,453 | < 0,001 |
+| ML, SmSA | BoW + Naive Bayes | 0,294 | 0,235–0,360 | 0,497 | < 0,001 |
+| Baseline | Selalu menebak negatif | 0,220 | 0,197–0,240 | 0,492 | < 0,001 |
+
+Claude memiliki skor tertinggi. Model B tidak terbukti lebih baik dari model A atau kedua model
+5-fold. ML dengan label tim mendapat skor lebih tinggi daripada metode yang sama dengan data SmSA.
+Penyebab perbedaan antarmetode tidak diuji.
+
+#### Prompt dan validasi LLM
+
+Prompt ada di [`prompt/`](prompt/) dan tidak diubah setelah skor keluar. Prompt *few-shot* terdiri
+dari `zero.txt` dan enam contoh buatan di `few_contoh.json`.
+
+- **Model:** `claude-opus-5-5`, effort `medium`, Claude Code CLI 2.1.281, 1 Desember 2026. Suhu dan
+  seed tidak bisa diatur. Claude Haiku 4.5 berjalan sebagai proses pendukung CLI, jadi teks mungkin
+  ikut diproses. Semua jawaban label berasal dari Opus 5.5.
+- **Proses:** maksimal 20 post per permintaan, dalam sesi baru tanpa *tools* atau MCP. Label manual
+  dan `post_id` tidak dikirim. Label 181 post uji berasal dari *few-shot* putaran 1.
+- **Validasi:** format, nomor, dan label diperiksa. Jawaban bermasalah diulang sekali, lalu dihitung
+  salah jika tetap tidak valid. Semua 905 label uji (181 × 5 putaran) dan 3.767 label lainnya valid
+  pada percobaan pertama.
+
+| Uji konsistensi | Kesepakatan | Kappa |
+|---|---:|---:|
+| *Zero-shot*, prompt sama, dua putaran | 97,2% | 0,957 |
+| ***Few-shot*, prompt sama, dua putaran** | **96,1%** | **0,939** |
+| *Zero-shot* dan urutan label dibalik | 96,1% | 0,940 |
+| *Zero-shot* dan *few-shot* | 97,2% | 0,957 |
+
+Macro-F1 *few-shot* adalah **0,955 pada putaran 1 dan 0,941 pada putaran 2**. Confusion matrix
+putaran 1 ada di `output/confusion_llm.csv`.
+
+**Batasan:**
+- Saat label awal kedua pelabel sama, Claude cocok dengan label final pada 147 dari 148 post
+  (99,3%). Saat berbeda, hasilnya 26 dari 33 (78,8%). **Proses pelabelan perlu dikonfirmasi sebelum
+  skor ini disebut akurasi terhadap label manusia.** Rinciannya ada di `output/llm_vs_pelabel.csv`.
+- Claude dipilih dan dievaluasi pada data yang sama, jadi skornya bisa terlalu optimistis. Post
+  `campuran` dan `ragu` (19 post) tidak diuji.
+- Sebanyak 3.767 post hanya dilabeli sekali. Post dalam satu permintaan bisa saling memengaruhi,
+  layanan bisa berubah, dan post lama mungkin ada dalam data pelatihan.
+- Semua post diberi satu dari tiga label, termasuk yang sentimennya campuran atau tidak jelas.
+
+### Perbandingan metode topik
+
+LDA memakai BoW, NMF memakai TF-IDF, dan BERTopic memakai embedding. Semuanya dibandingkan pada 13
+topik. Skor LDA adalah rata-rata tiga seed. Hasil untuk jumlah topik lain ada di
+`output/banding_topik.csv`.
+
+| Metode | NPMI | Topic diversity | Topik terbesar | Outlier | NMI dengan BERTopic |
+|---|---:|---:|---:|---:|---:|
+| BERTopic | **0,068** | 0,654 | 17,0% | 20,5% | – |
+| NMF (TF-IDF) | 0,055 | **0,823** | 18,4% | 0,5% | 0,206 |
+| LDA (BoW) | 0,029 | 0,687 | 15,6% | 0,5% | 0,150 |
+
+BERTopic memiliki NPMI tertinggi pada 13 topik, sedangkan NMF unggul dalam *diversity*. NMF juga
+memiliki NPMI lebih tinggi pada 8 dan 10 topik. Jadi, **tidak ada metode yang unggul di semua
+ukuran**. Perbandingannya juga tidak sepenuhnya setara karena BERTopic dipilih dari 15 setelan.
+BERTopic dipertahankan karena sesuai rencana penelitian dan sudah dievaluasi manual. Isi topik LDA
+dan NMF belum dievaluasi manual.
+
+### Analisis temporal
+
+Tabel berikut menunjukkan proporsi prediksi negatif di sekitar pengumuman. Uji Fisher membandingkan
+7 hari sebelum dan sesudah pengumuman.
+
+| Pengumuman | 7 hari sebelum | Hari pengumuman | 7 hari sesudah | Selisih sesudah − sebelum | p Holm |
+|---|---:|---:|---:|---:|---:|
+| Batch 1, 7 Agustus | 36,5% (n = 444) | 50,9% (n = 112) | 37,3% (n = 209) | +0,8 poin | 0,862 |
+| Batch 2, 18 September | 53,1% (n = 241) | 46,8% (n = 62) | 46,4% (n = 110) | −6,7 poin | 0,503 |
+
+Belum ada bukti yang cukup bahwa proporsinya berubah dari sebelum ke sesudah pengumuman. *Burst
+detection* menandai **17 hari** (z robust > 3,5 dan minimal 30 post), dan 13 di antaranya pernah
+terkena batas pengambilan. Hasil ini hanya menggambarkan post yang terkumpul. Kesamaan waktu dengan
+suatu peristiwa tidak membuktikan sebab-akibat.
+
+Analisis jejaring tidak dilakukan karena tidak menjawab RQ, dan data olahan tidak menyimpan relasi
+antarakun.
+
+### Penggunaan AI
+
+Claude Opus 5.5 digunakan untuk klasifikasi sentimen hasil utama. Teks 3.948 post dikirim ke
+Anthropic dengan persetujuan tim. Satu username pribadi yang tersisa disamarkan sebelum dikirim.
+Claude juga membantu penulisan kode, analisis, pengusulan nama topik, dan dokumentasi. Bantuan AI
+juga digunakan untuk skrip evaluasi. Pernyataan penggunaan AI seluruh anggota dicantumkan di laporan.
 
 ## Rujukan
 

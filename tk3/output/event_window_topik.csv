@@ -1,0 +1,81 @@
+peristiwa,jendela,topic_id,nama,n,n_jendela,pct
+Pengumuman Batch 1,hari pengumuman,-1,Outlier,20,112,17.9
+Pengumuman Batch 1,sebelum,-1,Outlier,73,444,16.4
+Pengumuman Batch 1,sesudah,-1,Outlier,47,209,22.5
+Pengumuman Batch 1,hari pengumuman,0,Reaksi umum dan harapan lolos,24,112,21.4
+Pengumuman Batch 1,sebelum,0,Reaksi umum dan harapan lolos,102,444,23.0
+Pengumuman Batch 1,sesudah,0,Reaksi umum dan harapan lolos,38,209,18.2
+Pengumuman Batch 1,hari pengumuman,1,"Gaji, perusahaan, dan peluang kerja",7,112,6.2
+Pengumuman Batch 1,sebelum,1,"Gaji, perusahaan, dan peluang kerja",43,444,9.7
+Pengumuman Batch 1,sesudah,1,"Gaji, perusahaan, dan peluang kerja",20,209,9.6
+Pengumuman Batch 1,hari pengumuman,2,Kendala web dan verifikasi akun,13,112,11.6
+Pengumuman Batch 1,sebelum,2,Kendala web dan verifikasi akun,31,444,7.0
+Pengumuman Batch 1,sesudah,2,Kendala web dan verifikasi akun,20,209,9.6
+Pengumuman Batch 1,hari pengumuman,3,Wawancara dan rekrutmen,5,112,4.5
+Pengumuman Batch 1,sebelum,3,Wawancara dan rekrutmen,62,444,14.0
+Pengumuman Batch 1,sesudah,3,Wawancara dan rekrutmen,6,209,2.9
+Pengumuman Batch 1,hari pengumuman,4,Cerita dan reaksi seputar kelolosan,6,112,5.4
+Pengumuman Batch 1,sebelum,4,Cerita dan reaksi seputar kelolosan,12,444,2.7
+Pengumuman Batch 1,sesudah,4,Cerita dan reaksi seputar kelolosan,14,209,6.7
+Pengumuman Batch 1,hari pengumuman,5,Minat dan info antarbatch,3,112,2.7
+Pengumuman Batch 1,sebelum,5,Minat dan info antarbatch,12,444,2.7
+Pengumuman Batch 1,sesudah,5,Minat dan info antarbatch,4,209,1.9
+Pengumuman Batch 1,sebelum,6,"Syarat kelulusan, PDDikti, dan tanya alumni",8,444,1.8
+Pengumuman Batch 1,sesudah,6,"Syarat kelulusan, PDDikti, dan tanya alumni",10,209,4.8
+Pengumuman Batch 1,hari pengumuman,7,Informasi dan promosi program,2,112,1.8
+Pengumuman Batch 1,sebelum,7,Informasi dan promosi program,2,444,0.5
+Pengumuman Batch 1,sesudah,7,Informasi dan promosi program,24,209,11.5
+Pengumuman Batch 1,hari pengumuman,8,Pengalaman kerja dan kondisi lulusan baru,6,112,5.4
+Pengumuman Batch 1,sebelum,8,Pengalaman kerja dan kondisi lulusan baru,21,444,4.7
+Pengumuman Batch 1,sesudah,8,Pengalaman kerja dan kondisi lulusan baru,10,209,4.8
+Pengumuman Batch 1,hari pengumuman,9,Campuran: menunggu kabar dan keluhan proses,20,112,17.9
+Pengumuman Batch 1,sebelum,9,Campuran: menunggu kabar dan keluhan proses,32,444,7.2
+Pengumuman Batch 1,sesudah,9,Campuran: menunggu kabar dan keluhan proses,7,209,3.3
+Pengumuman Batch 1,hari pengumuman,10,Pencairan uang saku,1,112,0.9
+Pengumuman Batch 1,sebelum,10,Pencairan uang saku,6,444,1.4
+Pengumuman Batch 1,sesudah,10,Pencairan uang saku,5,209,2.4
+Pengumuman Batch 1,hari pengumuman,11,Doa dan harapan diterima,4,112,3.6
+Pengumuman Batch 1,sebelum,11,Doa dan harapan diterima,28,444,6.3
+Pengumuman Batch 1,sesudah,11,Doa dan harapan diterima,4,209,1.9
+Pengumuman Batch 1,hari pengumuman,12,Doa lolos dalam batch tertentu,1,112,0.9
+Pengumuman Batch 1,sebelum,12,Doa lolos dalam batch tertentu,12,444,2.7
+Pengumuman Batch 2,hari pengumuman,-1,Outlier,11,62,17.7
+Pengumuman Batch 2,sebelum,-1,Outlier,35,241,14.5
+Pengumuman Batch 2,sesudah,-1,Outlier,21,110,19.1
+Pengumuman Batch 2,hari pengumuman,0,Reaksi umum dan harapan lolos,17,62,27.4
+Pengumuman Batch 2,sebelum,0,Reaksi umum dan harapan lolos,43,241,17.8
+Pengumuman Batch 2,sesudah,0,Reaksi umum dan harapan lolos,19,110,17.3
+Pengumuman Batch 2,hari pengumuman,1,"Gaji, perusahaan, dan peluang kerja",1,62,1.6
+Pengumuman Batch 2,sebelum,1,"Gaji, perusahaan, dan peluang kerja",57,241,23.7
+Pengumuman Batch 2,sesudah,1,"Gaji, perusahaan, dan peluang kerja",19,110,17.3
+Pengumuman Batch 2,hari pengumuman,2,Kendala web dan verifikasi akun,7,62,11.3
+Pengumuman Batch 2,sebelum,2,Kendala web dan verifikasi akun,8,241,3.3
+Pengumuman Batch 2,sesudah,2,Kendala web dan verifikasi akun,7,110,6.4
+Pengumuman Batch 2,hari pengumuman,3,Wawancara dan rekrutmen,2,62,3.2
+Pengumuman Batch 2,sebelum,3,Wawancara dan rekrutmen,19,241,7.9
+Pengumuman Batch 2,sesudah,3,Wawancara dan rekrutmen,5,110,4.5
+Pengumuman Batch 2,hari pengumuman,4,Cerita dan reaksi seputar kelolosan,4,62,6.5
+Pengumuman Batch 2,sebelum,4,Cerita dan reaksi seputar kelolosan,7,241,2.9
+Pengumuman Batch 2,sesudah,4,Cerita dan reaksi seputar kelolosan,4,110,3.6
+Pengumuman Batch 2,hari pengumuman,5,Minat dan info antarbatch,3,62,4.8
+Pengumuman Batch 2,sebelum,5,Minat dan info antarbatch,12,241,5.0
+Pengumuman Batch 2,sesudah,5,Minat dan info antarbatch,7,110,6.4
+Pengumuman Batch 2,hari pengumuman,6,"Syarat kelulusan, PDDikti, dan tanya alumni",1,62,1.6
+Pengumuman Batch 2,sebelum,6,"Syarat kelulusan, PDDikti, dan tanya alumni",1,241,0.4
+Pengumuman Batch 2,sesudah,6,"Syarat kelulusan, PDDikti, dan tanya alumni",3,110,2.7
+Pengumuman Batch 2,sesudah,7,Informasi dan promosi program,6,110,5.5
+Pengumuman Batch 2,hari pengumuman,8,Pengalaman kerja dan kondisi lulusan baru,3,62,4.8
+Pengumuman Batch 2,sebelum,8,Pengalaman kerja dan kondisi lulusan baru,12,241,5.0
+Pengumuman Batch 2,sesudah,8,Pengalaman kerja dan kondisi lulusan baru,4,110,3.6
+Pengumuman Batch 2,hari pengumuman,9,Campuran: menunggu kabar dan keluhan proses,3,62,4.8
+Pengumuman Batch 2,sebelum,9,Campuran: menunggu kabar dan keluhan proses,19,241,7.9
+Pengumuman Batch 2,sesudah,9,Campuran: menunggu kabar dan keluhan proses,5,110,4.5
+Pengumuman Batch 2,hari pengumuman,10,Pencairan uang saku,1,62,1.6
+Pengumuman Batch 2,sebelum,10,Pencairan uang saku,3,241,1.2
+Pengumuman Batch 2,sesudah,10,Pencairan uang saku,1,110,0.9
+Pengumuman Batch 2,hari pengumuman,11,Doa dan harapan diterima,5,62,8.1
+Pengumuman Batch 2,sebelum,11,Doa dan harapan diterima,12,241,5.0
+Pengumuman Batch 2,sesudah,11,Doa dan harapan diterima,3,110,2.7
+Pengumuman Batch 2,hari pengumuman,12,Doa lolos dalam batch tertentu,4,62,6.5
+Pengumuman Batch 2,sebelum,12,Doa lolos dalam batch tertentu,13,241,5.4
+Pengumuman Batch 2,sesudah,12,Doa lolos dalam batch tertentu,6,110,5.5

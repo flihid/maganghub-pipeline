@@ -1,0 +1,8 @@
+[
+  {"teks": "Alhamdulillah dapat mentor yang sabar banget, seneng belajar di sini", "sentimen": "positif"},
+  {"teks": "Akun maganghub error dari pagi, capek ngulang login terus", "sentimen": "negatif"},
+  {"teks": "Pendaftaran maganghub ditutup jam berapa ya?", "sentimen": "netral"},
+  {"teks": "Nangis banget 😭 ga nyangka akhirnya diterima maganghub", "sentimen": "positif"},
+  {"teks": "Hebat ya, udah sebulan magang uang sakunya belum juga dikirim 👏", "sentimen": "negatif"},
+  {"teks": "Peserta maganghub diminta melengkapi data rekening sebelum hari Jumat", "sentimen": "netral"}
+]

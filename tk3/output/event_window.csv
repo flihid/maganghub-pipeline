@@ -1,0 +1,7 @@
+peristiwa,tanggal,jendela,hari,n,post_per_hari,hari_kena_batas,pct_negatif,pct_netral,pct_positif,negatif_ci_bawah,negatif_ci_atas
+Pengumuman Batch 1,2026-08-07,sebelum,7,444,63.4,3,36.5,20.5,43.0,32.1,41.1
+Pengumuman Batch 1,2026-08-07,hari pengumuman,1,112,112.0,1,50.9,17.9,31.2,41.8,60.0
+Pengumuman Batch 1,2026-08-07,sesudah,7,209,29.9,3,37.3,34.4,28.2,31.0,44.1
+Pengumuman Batch 2,2026-09-18,sebelum,7,241,34.4,7,53.1,11.2,35.7,46.8,59.3
+Pengumuman Batch 2,2026-09-18,hari pengumuman,1,62,62.0,1,46.8,12.9,40.3,34.9,59.0
+Pengumuman Batch 2,2026-09-18,sesudah,7,110,15.7,4,46.4,31.8,21.8,37.3,55.6

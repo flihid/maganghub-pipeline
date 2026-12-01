@@ -1,0 +1,10 @@
+model,perbandingan,n,kesepakatan,kappa,macro_f1
+claude-opus-5-5,zero-shot putaran 1 vs 2,181,0.9724,0.957,
+claude-opus-5-5,few-shot putaran 1 vs 2,181,0.9613,0.9392,
+claude-opus-5-5,zero-shot vs urutan label dibalik,181,0.9613,0.9399,
+claude-opus-5-5,zero-shot vs few-shot,181,0.9724,0.9569,
+claude-opus-5-5,few putaran 1 vs label manual,181,0.9558,0.9302,0.9552
+claude-opus-5-5,few putaran 2 vs label manual,181,0.9392,0.904,0.9405
+claude-opus-5-5,zero putaran 1 vs label manual,181,0.9392,0.9048,0.9415
+claude-opus-5-5,zero putaran 2 vs label manual,181,0.9337,0.8957,0.9344
+claude-opus-5-5,zero_balik putaran 1 vs label manual,181,0.9337,0.8959,0.9332

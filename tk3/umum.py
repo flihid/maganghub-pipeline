@@ -1,4 +1,4 @@
-"""Fungsi bersama untuk skrip Orang 2 (topik, sentimen, gabungan).
+"""Fungsi bersama untuk skrip topik, sentimen, dan gabungan.
 
 Dua mode:
 - sementara (bawaan): 4.162 post sebelum dataset dikunci. Keluaran ke tk3/lokal/sementara/.
@@ -48,7 +48,7 @@ def muat(final):
     basis = baca(BASIS)
     assert len(basis) == 4162 and basis["post_id"].is_unique, "basis berubah dari acuan TK2"
     if not final:
-        # Kandidat pengecualian (mis. akun layanan bank) untuk uji coba saja. Keputusan ada di Orang 1.
+        # Kandidat pengecualian (mis. akun layanan bank) untuk uji coba saja.
         kandidat = LOKAL / "pengecualian_sementara.csv"
         if kandidat.exists():
             buang = baca(kandidat)["post_id"]
@@ -64,7 +64,7 @@ def muat(final):
 
     path = TK3 / "output/dataset_final.csv"
     if not path.exists():
-        raise SystemExit("tk3/output/dataset_final.csv belum ada. Tunggu Orang 1, atau jalankan tanpa --final.")
+        raise SystemExit("tk3/output/dataset_final.csv belum ada. Jalankan 01_data_deskriptif.py, atau jalankan tanpa --final.")
     kunci = baca(path)
     kurang = {"post_id", "fase", "periode", "minggu"} - set(kunci.columns)
     assert not kurang, f"kolom dataset_final.csv kurang: {sorted(kurang)}"

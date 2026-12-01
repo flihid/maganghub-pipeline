@@ -1,0 +1,15 @@
+topic_id,n_negatif,n_netral,n_positif,n,pct_negatif,pct_netral,pct_positif,negatif_ci_bawah,negatif_ci_atas,nama,masuk_peringkat
+10,71,39,13,123,57.7,31.7,10.6,48.9,66.1,T10: Pencairan uang saku,True
+1,227,105,64,396,57.3,26.5,16.2,52.4,62.1,"T1: Gaji, perusahaan, dan peluang kerja",True
+8,95,43,29,167,56.9,25.7,17.4,49.3,64.2,T8: Pengalaman kerja dan kondisi lulusan baru,True
+2,220,136,34,390,56.4,34.9,8.7,51.5,61.2,T2: Kendala web dan verifikasi akun,True
+9,81,29,40,150,54.0,19.3,26.7,46.0,61.8,T9: Campuran: menunggu kabar dan keluhan proses,True
+4,92,50,36,178,51.7,28.1,20.2,44.4,58.9,T4: Cerita dan reaksi seputar kelolosan,True
+0,301,67,305,673,44.7,10.0,45.3,41.0,48.5,T0: Reaksi umum dan harapan lolos,True
+6,83,86,24,193,43.0,44.6,12.4,36.2,50.1,"T6: Syarat kelulusan, PDDikti, dan tanya alumni",True
+3,82,52,92,226,36.3,23.0,40.7,30.3,42.7,T3: Wawancara dan rekrutmen,True
+5,68,83,67,218,31.2,38.1,30.7,25.4,37.6,T5: Minat dan info antarbatch,True
+11,35,1,96,132,26.5,0.8,72.7,19.7,34.6,T11: Doa dan harapan diterima,True
+12,34,8,114,156,21.8,5.1,73.1,16.0,28.9,T12: Doa lolos dalam batch tertentu,True
+7,6,94,36,136,4.4,69.1,26.5,2.0,9.3,T7: Informasi dan promosi program,True
+-1,352,290,168,810,43.5,35.8,20.7,40.1,46.9,Outlier,False

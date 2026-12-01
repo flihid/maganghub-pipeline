@@ -2,7 +2,8 @@
 
     python tk3/04_gabung.py --model b --kandidat leaf_80_reduksi   # pratinjau, bukan hasil akhir
     python tk3/04_gabung.py --final             # kedua model, label_final masih kosong
-    python tk3/04_gabung.py --model b --final   # setelah model dipilih dari label manual
+    python tk3/04_gabung.py --model llm --final # hasil utama: Claude Opus 5.5 few-shot
+Pilihan a, b, dan llm memakai model A, model B, dan sentimen_llm_per_post.csv.
 Tanpa --model, hasil tiap model disimpan terpisah di tk3/output/model_a dan model_b
 (gambar di tk3/gambar/model_a dan model_b).
 """
@@ -154,6 +155,13 @@ def main(kode, final, kandidat=None, terpilih=True):
     # Pratinjau memakai dataset dan sentimen final, tetapi topiknya masih kandidat.
     data, (out, gambar) = muat(final or bool(kandidat)), folder(final or bool(kandidat))
     sentimen = baca(out / "sentimen_per_post.csv")
+    path_llm = out / "sentimen_llm_per_post.csv"
+    if path_llm.exists():
+        llm = baca(path_llm)
+        assert set(llm["post_id"]) == set(sentimen["post_id"]), "post_id label LLM tidak cocok"
+        sentimen = sentimen.merge(llm, on="post_id", validate="one_to_one")
+    elif kode == "llm":
+        raise SystemExit("sentimen_llm_per_post.csv belum ada. Jalankan 07_llm_sentimen.py rekap-semua.")
     if kandidat:
         out = LOKAL / "kandidat" / kandidat
         gambar = out / f"gambar_model_{kode}"
@@ -168,7 +176,7 @@ def main(kode, final, kandidat=None, terpilih=True):
         out, gambar = out / f"model_{kode}", gambar / f"model_{kode}"
         gambar.mkdir(parents=True, exist_ok=True)
     if final and info["nama"].str.strip().eq("").any():
-        raise SystemExit("Isi kolom nama di topik_info.csv setelah Orang 2 dan 3 membaca post-nya.")
+        raise SystemExit("Lengkapi nama_topik.csv, lalu jalankan 02_topik.py pilih.")
 
     df = (data[["post_id", "fase", "periode", "minggu", "user_hash", "teks_berulang_grup",
                 "text_minimal"]]
@@ -178,7 +186,8 @@ def main(kode, final, kandidat=None, terpilih=True):
     assert len(df) == len(data) and df["label_final"].isin(URUTAN).all()
     df["topic_id"] = df["topic_id"].astype(int)
     assert set(df["topic_id"]) == set(info["topic_id"].astype(int)), "topik_info.csv tidak cocok dengan topik_per_post.csv"
-    gabungan = df[["post_id", "fase", "periode", "minggu", "topic_id", "label_a", "label_b", "label_final"]]
+    label = [k for k in ("label_a", "label_b", "label_llm") if k in df]
+    gabungan = df[["post_id", "fase", "periode", "minggu", "topic_id", *label, "label_final"]]
     simpan(gabungan if terpilih else gabungan.assign(label_final=""), out_topik / "hasil_gabungan.csv")
 
     nama = {int(r.topic_id): (f"T{r.topic_id}: {r.nama or ', '.join(r.kata.split(', ')[:3])}"
@@ -245,8 +254,8 @@ def main(kode, final, kandidat=None, terpilih=True):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--model", choices=["a", "b"],
-                   help="model terpilih; kosongkan untuk membuat hasil kedua model")
+    p.add_argument("--model", choices=["a", "b", "llm"],
+                   help="model terpilih; kosongkan untuk membuat pembanding model A dan B")
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--final", action="store_true")
     mode.add_argument("--kandidat", help="nama konfigurasi di tk3/lokal/kandidat/")

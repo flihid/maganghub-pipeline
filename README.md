@@ -11,8 +11,10 @@ data (TK3).
 | *Preprocessing* dan review filter | Selesai | `preprocess_tk2.py`, `tk2prep/`, `alat_review/` |
 | Dataset final TK3 | Selesai, **3.948 post X** | `tk3/output/dataset_final.csv` |
 | *Descriptive analytics* | Selesai | `tk3/output/`, `tk3/gambar/`, [tk3/README.md](tk3/README.md) |
-| Pemodelan topik | Belum | rencana `tk3/02_topik.py` |
-| Klasifikasi sentimen dan evaluasinya | Belum | rencana `tk3/03_sentimen.py` sampai `tk3/05_evaluasi.py` |
+| Pemodelan topik | Selesai, 13 topik | `tk3/02_topik.py`, `tk3/08_banding_topik.py` |
+| Sentimen dan evaluasi | Selesai, hasil utama memakai Claude Opus 5.5 *few-shot* | `tk3/03_sentimen.py` sampai `tk3/07_llm_sentimen.py` |
+| Analisis temporal | Selesai | `tk3/09_temporal.py` |
+| Hasil akhir dan perbandingan metode | Selesai; proses pelabelan perlu dikonfirmasi | [tk3/README.md bagian 9](tk3/README.md#9-hasil-akhir-dan-perbandingan-metode) |
 
 ## Pertanyaan penelitian
 
@@ -178,28 +180,27 @@ Aturan yang berlaku untuk semua analisis lanjutan:
   Perintah itu bisa membuat *snapshot* lain atau mengubah keluaran acuan.
 - Teks untuk anotasi dan *cache embedding* disimpan di `tk3/lokal/`, yang diabaikan Git.
 
-## Langkah berikutnya: topik dan sentimen
+## Keluaran topik dan sentimen
 
 | Berkas | Isi | Kolom wajib |
 |---|---|---|
 | `tk3/output/topik_per_post.csv` | Topik BERTopic per post | `post_id,topic_id` |
 | `tk3/output/topik_info.csv` | Nama, jumlah, dan kata teratas per topik | |
-| `tk3/output/sentimen_per_post.csv` | Prediksi dua model sentimen | `post_id,label_a,skor_a,label_b,skor_b` |
-| `tk3/output/hasil_gabungan.csv` | Gabungan periode, topik, dan sentimen | `post_id,fase,periode,minggu,topic_id,label_a,label_b,label_final` |
+| `tk3/output/sentimen_llm_per_post.csv` | Label Claude untuk hasil utama | `post_id,label_llm` |
+| `tk3/output/sentimen_per_post.csv` | Prediksi model A dan B sebagai pembanding | `post_id,label_a,skor_a,label_b,skor_b` |
+| `tk3/output/hasil_gabungan.csv` | Gabungan periode, topik, dan sentimen | `post_id,fase,periode,minggu,topic_id,label_a,label_b,label_llm,label_final` |
 | `tk3/output/anotasi_final.csv` | Label manual dua pelabel pada 200 sampel | `post_id,sentimen_1,sentimen_2,sentimen_final,stance_1,stance_2,stance_final` |
 | `tk3/output/isu_rq1.csv` | Pengodean terarah tiga isu RQ1 | `post_id,isu,cocok,stance` |
 
 Label sentimen memakai nilai `positif`, `netral`, atau `negatif`. Masukan teks yang tersedia di
 basis adalah `text_embedding` (untuk *embedding*), `text_topic_repr` (untuk kata topik), dan
-`text_sentiment` (untuk klasifikasi sentimen); satu post punya `text_topic_repr` kosong. Temuan
-deskriptif di atas menunjukkan beberapa hal yang perlu dicek pada hasil topik: kelompok keluhan
-pencairan uang saku di Periode 3, konten kampanye dengan hashtag `#2tahunkonkrit`, dan akun
-*menfess* dengan 105 post yang mewakili kiriman banyak orang.
+`text_sentiment` (untuk klasifikasi sentimen); satu post punya `text_topic_repr` kosong.
 
 ## Keputusan yang masih terbuka
 
-Dua keputusan berikut sengaja dibiarkan terbuka. Datanya sudah tersedia, dan keputusan diambil
-setelah melihat hasil topik dan sentimen.
+Butir 1 masih perlu diputuskan, dan dampaknya belum diuji. Untuk butir 2, post berhashtag kampanye
+dan akun *menfess* sudah diuji dalam analisis sensitivitas. Tiga akun informasi belum diuji secara
+terpisah. Dataset akhir belum diubah.
 
 1. **Mempertahankan pengecualian akun lembaga selain bank (160 post).** Rencana awal hanya
    mengeluarkan akun layanan bank. Akun pemerintah, media, dan organisasi ikut dikeluarkan karena
@@ -229,6 +230,11 @@ setelah melihat hasil topik dan sentimen.
   teks post maupun `user_hash`. Nama akun yang ditulis di repo hanya akun lembaga.
 - Data mentah di repo ini masih memuat `username` dan teks asli atas keputusan tim demi
   reproduktibilitas. Contoh post di laporan selalu diparafrasekan tanpa identitas.
+
+- Untuk klasifikasi sentimen, teks dari semua 3.948 post dikirim ke Anthropic dengan persetujuan tim.
+  Teks diperiksa dari username, URL, dan pola kontak. Satu username pribadi yang tersisa disamarkan
+  sebelum dikirim. Label manual dan `post_id` tidak dikirim. Claude juga membantu penulisan kode, analisis, dan dokumentasi. Rinciannya ada di
+  [tk3/README.md](tk3/README.md) bagian 9.
 
 ## Batasan utama
 

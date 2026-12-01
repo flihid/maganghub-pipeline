@@ -1,0 +1,86 @@
+skenario,kelompok,nilai,n_negatif,n_netral,n_positif,n,pct_negatif,pct_netral,pct_positif,negatif_ci_bawah,negatif_ci_atas,pct_dari_korpus
+utama,periode,Periode 1,956,576,640,2172,44.0,26.5,29.5,41.9,46.1,55.0
+utama,periode,Periode 2,425,181,280,886,48.0,20.4,31.6,44.7,51.3,22.4
+utama,periode,Periode 3,366,326,198,890,41.1,36.6,22.2,37.9,44.4,22.5
+utama,topic_id,-1,352,290,168,810,43.5,35.8,20.7,40.1,46.9,20.5
+utama,topic_id,0,301,67,305,673,44.7,10.0,45.3,41.0,48.5,17.0
+utama,topic_id,1,227,105,64,396,57.3,26.5,16.2,52.4,62.1,10.0
+utama,topic_id,2,220,136,34,390,56.4,34.9,8.7,51.5,61.2,9.9
+utama,topic_id,3,82,52,92,226,36.3,23.0,40.7,30.3,42.7,5.7
+utama,topic_id,4,92,50,36,178,51.7,28.1,20.2,44.4,58.9,4.5
+utama,topic_id,5,68,83,67,218,31.2,38.1,30.7,25.4,37.6,5.5
+utama,topic_id,6,83,86,24,193,43.0,44.6,12.4,36.2,50.1,4.9
+utama,topic_id,7,6,94,36,136,4.4,69.1,26.5,2.0,9.3,3.4
+utama,topic_id,8,95,43,29,167,56.9,25.7,17.4,49.3,64.2,4.2
+utama,topic_id,9,81,29,40,150,54.0,19.3,26.7,46.0,61.8,3.8
+utama,topic_id,10,71,39,13,123,57.7,31.7,10.6,48.9,66.1,3.1
+utama,topic_id,11,35,1,96,132,26.5,0.8,72.7,19.7,34.6,3.3
+utama,topic_id,12,34,8,114,156,21.8,5.1,73.1,16.0,28.9,4.0
+satu_per_teks_identik,periode,Periode 1,956,575,640,2171,44.0,26.5,29.5,42.0,46.1,55.2
+satu_per_teks_identik,periode,Periode 2,424,181,277,882,48.1,20.5,31.4,44.8,51.4,22.4
+satu_per_teks_identik,periode,Periode 3,365,321,192,878,41.6,36.6,21.9,38.4,44.9,22.3
+satu_per_teks_identik,topic_id,-1,351,288,165,804,43.7,35.8,20.5,40.3,47.1,20.5
+satu_per_teks_identik,topic_id,0,300,67,305,672,44.6,10.0,45.4,40.9,48.4,17.1
+satu_per_teks_identik,topic_id,1,227,105,64,396,57.3,26.5,16.2,52.4,62.1,10.1
+satu_per_teks_identik,topic_id,2,220,133,34,387,56.8,34.4,8.8,51.9,61.7,9.8
+satu_per_teks_identik,topic_id,3,82,52,92,226,36.3,23.0,40.7,30.3,42.7,5.7
+satu_per_teks_identik,topic_id,4,92,50,36,178,51.7,28.1,20.2,44.4,58.9,4.5
+satu_per_teks_identik,topic_id,5,68,82,65,215,31.6,38.1,30.2,25.8,38.1,5.5
+satu_per_teks_identik,topic_id,6,83,86,24,193,43.0,44.6,12.4,36.2,50.1,4.9
+satu_per_teks_identik,topic_id,7,6,94,36,136,4.4,69.1,26.5,2.0,9.3,3.5
+satu_per_teks_identik,topic_id,8,95,43,29,167,56.9,25.7,17.4,49.3,64.2,4.2
+satu_per_teks_identik,topic_id,9,81,29,40,150,54.0,19.3,26.7,46.0,61.8,3.8
+satu_per_teks_identik,topic_id,10,71,39,13,123,57.7,31.7,10.6,48.9,66.1,3.1
+satu_per_teks_identik,topic_id,11,35,1,96,132,26.5,0.8,72.7,19.7,34.6,3.4
+satu_per_teks_identik,topic_id,12,34,8,110,152,22.4,5.3,72.4,16.5,29.6,3.9
+tanpa_10_penulis_teraktif,periode,Periode 1,888,471,590,1949,45.6,24.2,30.3,43.4,47.8,53.2
+tanpa_10_penulis_teraktif,periode,Periode 2,414,163,277,854,48.5,19.1,32.4,45.1,51.8,23.3
+tanpa_10_penulis_teraktif,periode,Periode 3,355,311,197,863,41.1,36.0,22.8,37.9,44.5,23.5
+tanpa_10_penulis_teraktif,topic_id,-1,337,257,161,755,44.6,34.0,21.3,41.1,48.2,20.6
+tanpa_10_penulis_teraktif,topic_id,0,283,59,293,635,44.6,9.3,46.1,40.7,48.5,17.3
+tanpa_10_penulis_teraktif,topic_id,1,217,91,62,370,58.6,24.6,16.8,53.6,63.6,10.1
+tanpa_10_penulis_teraktif,topic_id,2,215,120,29,364,59.1,33.0,8.0,53.9,64.0,9.9
+tanpa_10_penulis_teraktif,topic_id,3,70,45,86,201,34.8,22.4,42.8,28.6,41.6,5.5
+tanpa_10_penulis_teraktif,topic_id,4,91,46,34,171,53.2,26.9,19.9,45.7,60.5,4.7
+tanpa_10_penulis_teraktif,topic_id,5,60,74,61,195,30.8,37.9,31.3,24.7,37.6,5.3
+tanpa_10_penulis_teraktif,topic_id,6,75,61,23,159,47.2,38.4,14.5,39.6,54.9,4.3
+tanpa_10_penulis_teraktif,topic_id,7,6,86,36,128,4.7,67.2,28.1,2.2,9.8,3.5
+tanpa_10_penulis_teraktif,topic_id,8,90,35,28,153,58.8,22.9,18.3,50.9,66.3,4.2
+tanpa_10_penulis_teraktif,topic_id,9,79,25,35,139,56.8,18.0,25.2,48.5,64.8,3.8
+tanpa_10_penulis_teraktif,topic_id,10,69,38,12,119,58.0,31.9,10.1,49.0,66.5,3.2
+tanpa_10_penulis_teraktif,topic_id,11,32,1,94,127,25.2,0.8,74.0,18.5,33.4,3.5
+tanpa_10_penulis_teraktif,topic_id,12,33,7,110,150,22.0,4.7,73.3,16.1,29.3,4.1
+tanpa_hashtag_kampanye,periode,Periode 1,956,576,640,2172,44.0,26.5,29.5,41.9,46.1,55.5
+tanpa_hashtag_kampanye,periode,Periode 2,425,181,280,886,48.0,20.4,31.6,44.7,51.3,22.6
+tanpa_hashtag_kampanye,periode,Periode 3,366,309,184,859,42.6,36.0,21.4,39.3,45.9,21.9
+tanpa_hashtag_kampanye,topic_id,-1,352,290,168,810,43.5,35.8,20.7,40.1,46.9,20.7
+tanpa_hashtag_kampanye,topic_id,0,301,67,305,673,44.7,10.0,45.3,41.0,48.5,17.2
+tanpa_hashtag_kampanye,topic_id,1,227,105,64,396,57.3,26.5,16.2,52.4,62.1,10.1
+tanpa_hashtag_kampanye,topic_id,2,220,135,34,389,56.6,34.7,8.7,51.6,61.4,9.9
+tanpa_hashtag_kampanye,topic_id,3,82,52,92,226,36.3,23.0,40.7,30.3,42.7,5.8
+tanpa_hashtag_kampanye,topic_id,4,92,50,36,178,51.7,28.1,20.2,44.4,58.9,4.5
+tanpa_hashtag_kampanye,topic_id,5,68,83,67,218,31.2,38.1,30.7,25.4,37.6,5.6
+tanpa_hashtag_kampanye,topic_id,6,83,84,24,191,43.5,44.0,12.6,36.6,50.5,4.9
+tanpa_hashtag_kampanye,topic_id,7,6,80,22,108,5.6,74.1,20.4,2.6,11.6,2.8
+tanpa_hashtag_kampanye,topic_id,8,95,43,29,167,56.9,25.7,17.4,49.3,64.2,4.3
+tanpa_hashtag_kampanye,topic_id,9,81,29,40,150,54.0,19.3,26.7,46.0,61.8,3.8
+tanpa_hashtag_kampanye,topic_id,10,71,39,13,123,57.7,31.7,10.6,48.9,66.1,3.1
+tanpa_hashtag_kampanye,topic_id,11,35,1,96,132,26.5,0.8,72.7,19.7,34.6,3.4
+tanpa_hashtag_kampanye,topic_id,12,34,8,114,156,21.8,5.1,73.1,16.0,28.9,4.0
+tanpa_akun_menfess,periode,Periode 1,934,526,634,2094,44.6,25.1,30.3,42.5,46.7,54.5
+tanpa_akun_menfess,periode,Periode 2,421,171,280,872,48.3,19.6,32.1,45.0,51.6,22.7
+tanpa_akun_menfess,periode,Periode 3,364,315,198,877,41.5,35.9,22.6,38.3,44.8,22.8
+tanpa_akun_menfess,topic_id,-1,344,274,168,786,43.8,34.9,21.4,40.3,47.3,20.5
+tanpa_akun_menfess,topic_id,0,298,66,304,668,44.6,9.9,45.5,40.9,48.4,17.4
+tanpa_akun_menfess,topic_id,1,224,95,64,383,58.5,24.8,16.7,53.5,63.3,10.0
+tanpa_akun_menfess,topic_id,2,219,127,33,379,57.8,33.5,8.7,52.8,62.7,9.9
+tanpa_akun_menfess,topic_id,3,78,49,91,218,35.8,22.5,41.7,29.7,42.3,5.7
+tanpa_akun_menfess,topic_id,4,92,49,36,177,52.0,27.7,20.3,44.7,59.2,4.6
+tanpa_akun_menfess,topic_id,5,64,77,66,207,30.9,37.2,31.9,25.0,37.5,5.4
+tanpa_akun_menfess,topic_id,6,81,74,24,179,45.3,41.3,13.4,38.1,52.6,4.7
+tanpa_akun_menfess,topic_id,7,6,93,36,135,4.4,68.9,26.7,2.1,9.4,3.5
+tanpa_akun_menfess,topic_id,8,93,36,29,158,58.9,22.8,18.4,51.1,66.2,4.1
+tanpa_akun_menfess,topic_id,9,81,26,40,147,55.1,17.7,27.2,47.0,62.9,3.8
+tanpa_akun_menfess,topic_id,10,70,38,12,120,58.3,31.7,10.0,49.4,66.8,3.1
+tanpa_akun_menfess,topic_id,11,35,1,95,131,26.7,0.8,72.5,19.9,34.9,3.4
+tanpa_akun_menfess,topic_id,12,34,7,114,155,21.9,4.5,73.5,16.1,29.1,4.0

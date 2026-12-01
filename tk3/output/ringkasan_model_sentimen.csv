@@ -1,0 +1,3 @@
+kode,model,n_post,max_length,n_terpotong,n_positif,n_netral,n_negatif
+a,mdhugol/indonesia-bert-sentiment-classification,3948,256,13,541,2147,1260
+b,w11wo/indonesian-roberta-base-sentiment-classifier,3948,256,16,878,924,2146
