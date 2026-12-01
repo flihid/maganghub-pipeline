@@ -3,3 +3,4 @@
 # core.autocrlf di Windows menambah CR pada setiap baris sehingga sha256
 # snapshot yang dibuat di macOS atau Linux tidak akan cocok.
 data/** -text
+tk3/output/** -text

@@ -2,7 +2,7 @@
 
 Folder ini memuat kode dan keluaran Tugas Kelompok 3 (CSIE604284 Analitika Media Sosial). TK3
 hanya membaca hasil TK2 di `data/processed/preprocess_20261026_3067bfd95e/` dan tidak menjalankan
-ulang pengumpulan maupun *preprocessing*. Pembagian tugas dan aturan bersama ada di
+ulang pengumpulan maupun *preprocessing*. Aturan membaca data ada di
 [README utama](../README.md).
 
 **Status 1 Desember 2026:** dataset final dan *descriptive analytics* selesai.
@@ -27,7 +27,8 @@ tk3/
 │   └── istilah_pembeda_periode.csv  istilah khas per periode (log-odds berbobot)
 ├── gambar/
 │   ├── g1_post_mingguan.png   300 dpi
-│   └── g2_like_periode.png    300 dpi
+│   ├── g2_like_periode.png    300 dpi
+│   └── g3_istilah_khas.png    300 dpi
 └── lokal/                     tidak di-commit: teks anotasi dan cache embedding
 ```
 
@@ -37,9 +38,16 @@ Tidak ada teks post atau `user_hash` di keluaran yang di-commit. Teks lengkap di
 ## 2. Dependensi dan cara menjalankan
 
 Daftar versi tim ada di [`requirements-tk3.txt`](../requirements-tk3.txt). Skrip `01_data_deskriptif.py`
-hanya memakai pandas, numpy, dan matplotlib. Skrip ini dijalankan dan diuji dengan **Python 3.13.9,
-pandas 2.3.3, numpy 2.3.4, dan matplotlib 3.10.7** di Windows. Kombinasi pandas 3.x di
-`requirements-tk3.txt` belum diuji untuk skrip ini.
+hanya memakai pandas, numpy, dan matplotlib. Skrip ini diuji di Windows dengan Python 3.13.9 dan dua
+kombinasi library:
+
+| pandas | numpy | matplotlib | Hasil |
+|---|---|---|---|
+| 2.3.3 | 2.3.4 | 3.10.7 | lulus tanpa peringatan (`python -W error`) |
+| 3.1.2 | 2.4.6 | 3.11.2 | lulus tanpa peringatan; semua CSV identik dengan baris di atas |
+
+Gambar PNG dari dua kombinasi itu sama secara visual tetapi berbeda byte karena versi
+matplotlib. Python 3.11.9 yang dipakai untuk BERTopic belum diuji untuk skrip ini.
 
 Jalankan dari root repo:
 
@@ -183,17 +191,21 @@ batasannya.
 
 ### Gambar 1. Post per minggu (`gambar/g1_post_mingguan.png`, `output/mingguan.csv`)
 
+Batang berwarna per periode. Lingkaran bernomor 1 sampai 6 adalah jadwal program yang sudah dicek
+(daftar di bawah gambar). Batang berarsir adalah minggu yang setiap harinya terkena batas
+kolektor.
+
 - *Insight:* aktivitas naik bersama tahap pendaftaran. Minggu 13 Juli sampai 9 Agustus
   (pendaftaran sampai pengumuman Batch I) berisi 382 sampai 503 post per minggu, lalu turun ke
   sekitar 50 setelah magang dimulai. Pola yang sama berulang pada pendaftaran Batch 2 (373 post
   pada minggu 31 Agustus). Lonjakan tertinggi, 594 post pada minggu 19 Oktober, bertepatan
-  dengan keluhan pencairan uang saku (lihat Tabel 3).
-- Batasan 1: panel bawah menunjukkan **50 dari 117 hari** terkena batas kolektor (Periode 1:
-  19 dari 62, Periode 2: **20 dari 20**, Periode 3: 11 dari 35). Pada minggu yang semua harinya
-  terkena batas, jumlah post adalah batas bawah. Periode 2 kemungkinan paling terpotong.
-- Batasan 2: tanggal 18 sampai 25 Oktober pernah diambil ulang dengan batas lebih tinggi (batang
-  oranye), jadi lonjakan 594 post sebagian bisa berasal dari cara pengambilan.
-- Batasan 3: minggu 29 Juni hanya berisi 5 hari data (batang abu-abu).
+  dengan keluhan pencairan uang saku (lihat Gambar 3).
+- Batasan 1: **50 dari 117 hari** terkena batas kolektor (Periode 1: 19 dari 62, Periode 2:
+  **20 dari 20**, Periode 3: 11 dari 35). Pada minggu berarsir, jumlah post adalah batas bawah.
+  Periode 2 kemungkinan paling terpotong.
+- Batasan 2: tanggal 18 sampai 25 Oktober pernah diambil ulang dengan batas lebih tinggi, jadi
+  lonjakan 594 post sebagian bisa berasal dari cara pengambilan.
+- Batasan 3: minggu pertama (mulai 29 Juni) hanya berisi 5 hari data.
 - Kesimpulan yang aman: bentuk naik turunnya mengikuti jadwal program. Jangan membandingkan
   tinggi batang antarperiode sebagai ukuran besarnya perhatian publik, dan jangan menyimpulkan
   resistensi dari jumlah post.
@@ -209,8 +221,8 @@ batasannya.
 
 - *Insight:* *engagement* sangat timpang. Rata-rata jauh di atas median, dan 1% post teratas
   memegang 38,1% (P1), 50,9% (P2), dan 60,6% (P3) dari seluruh like. Pakai median, bukan
-  rata-rata. Post Periode 2 punya median like tertinggi meski lebih muda dari Periode 1, tanda
-  bahwa sebagian post kritik kebijakan di periode itu menyebar luas.
+  rata-rata. Post Periode 2 punya median like tertinggi meski lebih muda dari Periode 1. Ini
+  bisa berarti sebagian post di periode itu menyebar luas, tetapi isinya belum diperiksa.
 - Batasan utama: metrik diambil sekali pada 26 Oktober. Post Periode 3 baru berumur sekitar 5
   hari, sehingga median like 1 terutama mencerminkan umur post, **bukan** minat yang rendah.
   Jangan membandingkan *engagement* Periode 3 dengan periode lain.
@@ -223,7 +235,10 @@ batasannya.
   hashtag kampanye pemerintahan, sejalan dengan temuan konten kampanye terkoordinasi di TK2.
   Hasil pemodelan topik perlu dicek apakah post ini membentuk topik sendiri.
 
-### Tabel 3. Istilah khas per periode (`output/istilah_pembeda_periode.csv`)
+### Gambar 3. Istilah khas per periode (`gambar/g3_istilah_khas.png`, `output/istilah_pembeda_periode.csv`)
+
+Gambar menampilkan 8 istilah dengan z tertinggi per periode, tanpa nama bulan. Panjang batang
+adalah persentase post periode itu yang memuat istilah, sedangkan urutannya mengikuti z.
 
 Metode: *weighted log-odds* dengan prior Dirichlet informatif [Monroe, Colaresi, dan Quinn 2008].
 Setiap periode dibandingkan dengan gabungan dua periode lainnya. Frekuensi dihitung per post,
@@ -234,16 +249,42 @@ kata itu khas untuk periode tersebut.
 | Periode | Istilah paling khas (z) | Tema yang tampak |
 |---|---|---|
 | Periode 1 | merah (3,33), eligible (2,87), pantauloker (2,56), pengumuman (2,44), data (2,33), web (2,25), pddikti (2,25) | Kendala kelayakan akun dan data PDDikti saat pendaftaran |
-| Periode 2 | ro (*reach out*, 2,49), pasar (2,39), wawancara (2,17), gaji (1,92), apbn (1,91), lowongan (1,87), merusak (1,86) | Proses rekrutmen, lalu perdebatan dampak program ke gaji, APBN, dan lowongan kerja |
+| Periode 2 | ro (*reach out*, 2,49), pasar (2,39), wawancara (2,17), gaji (1,92), apbn (1,91), lowongan (1,87), merusak (1,86) | Campuran: wawancara dan *reach out*, doa menunggu hasil (*hamba*, *allah*), serta gaji, APBN, dan lowongan |
 | Periode 3 | cair (6,87), uang (5,78), saku (5,49), mandiri (5,20), konkrit (3,67), presiden (3,43), bank (3,38), bni (3,32), bri (3,29) | Keterlambatan pencairan uang saku lewat bank penyalur, serta konten kampanye |
 
-- *Insight:* fokus percakapan bergeser dari **akses** (lolos atau tidak) ke **kebijakan** (dampak
-  ke pasar kerja) lalu ke **pelaksanaan** (uang saku). Pergeseran ini perlu diuji
-  dengan BERTopic dan sentimen per periode untuk RQ3.
+- *Insight:* fokus percakapan bergeser dari **kelayakan akun** (Periode 1) ke **pencairan uang
+  saku** (Periode 3). Istilah Periode 3 jauh lebih khas (z sampai 6,87) daripada Periode 2
+  (semua z di bawah 2,5), jadi Periode 2 belum punya tema tunggal yang kuat. Pergeseran ini
+  perlu diuji dengan BERTopic dan sentimen per periode untuk RQ3.
 - Batasan: ini analisis kata, bukan topik. Satu kata bisa punya beberapa makna, misalnya "merah"
   untuk status akun yang belum lolos verifikasi. Daftar kata hanya petunjuk awal.
 
-## 6. Keputusan dan batasan yang perlu ditulis di laporan
+## 6. Keputusan yang masih terbuka
+
+Dua keputusan berikut sengaja dibiarkan terbuka. Datanya sudah tersedia, dan keputusan diambil
+setelah melihat hasil topik dan sentimen.
+
+1. **Mempertahankan pengecualian akun lembaga selain bank (160 post).** Rencana awal hanya
+   mengeluarkan akun layanan bank. Akun pemerintah, media, dan organisasi ikut dikeluarkan karena
+   RQ menanyakan sikap publik. Bila keputusan ini dibatalkan, hapus baris beralasan
+   `akun_lembaga_pemerintah`, `akun_media`, dan `akun_organisasi` dari `pengecualian.csv`, lalu
+   jalankan ulang `01_data_deskriptif.py`. Dataset akan menjadi 4.108 post, dan semua analisis
+   lanjutan perlu diulang.
+2. **Akun di perbatasan yang saat ini dipertahankan.**
+   - Tiga akun informasi (kampus, lowongan, dan berita politik) dengan total 22 post. Isinya
+     mirip berita, tetapi akunnya bukan lembaga resmi.
+   - 31 post dari 24 akun dengan hashtag kampanye `#2tahunkonkrit` atau `#jagaindonesia`, semuanya
+     23 September sampai 19 Oktober (Periode 3). Isinya mendukung program dan bisa menggeser
+     sentimen Periode 3 ke arah positif.
+   - Satu akun *menfess* lowongan kerja dengan 105 post (78 di Periode 1). Satu akun ini mewakili
+     kiriman banyak orang, tetapi bisa mendominasi satu topik.
+
+   Pilihannya: tetap dipertahankan dan dicatat sebagai batasan, dikeluarkan, atau diuji sebagai
+   analisis sensitivitas (hitung ulang proporsi tanpa kelompok ini, tanpa melatih ulang model).
+   Analisis sensitivitas adalah pilihan yang paling aman karena tidak mengubah dataset yang sudah
+   dikunci.
+
+## 7. Keputusan dan batasan yang perlu ditulis di laporan
 
 1. Dataset final 3.948 post, turun dari 4.263 post yang lolos filter TK2, karena akun lembaga
    dikeluarkan. Tulis aturannya di Metodologi (bagian 3 di atas).

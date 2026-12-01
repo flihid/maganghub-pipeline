@@ -1,4 +1,4 @@
-# MagangHub: opini publik di X tentang Program Magang Nasional
+﻿# MagangHub: opini publik di X tentang Program Magang Nasional
 
 Repositori penelitian **"Analisis Pro Kontra Publik terhadap Program Magang Nasional MagangHub
 pada Media Sosial X"**, mata kuliah CSIE604284 Analitika Media Sosial, Fasilkom UI, Semester
@@ -84,27 +84,43 @@ warganet tentang bank tetap dipertahankan.
 
 Batas periode mengikuti jadwal program. Jadwal Batch I dan Batch 2 sudah dicek di artikel Kompas
 TV dan CNBC Indonesia; tabel dan rujukannya ada di [tk3/README.md](tk3/README.md) bagian 4.
+**Belum terverifikasi:** tanggal mulai magang Batch 2 (artikel CNBC berhenti di pengumuman 18
+September) dan seluruh jadwal Batch 3. Keduanya belum boleh ditulis sebagai fakta di laporan
+sampai ada sumber, sebaiknya siaran pers Kemnaker.
 
 ## Hasil *descriptive analytics*
 
-![Post per minggu](tk3/gambar/g1_post_mingguan.png)
+**Gambar 1.** Jumlah post per minggu.
 
-1. **Fokus percakapan bergeser dari akses, ke kebijakan, lalu ke pelaksanaan.** Istilah paling
-   khas Periode 1 adalah *merah*, *eligible*, *pddikti*, dan *web* (kendala kelayakan akun saat
-   pendaftaran). Periode 2 memuat *gaji*, *apbn*, *lowongan*, dan *merusak* (perdebatan dampak
-   program). Periode 3 didominasi *cair*, *uang saku*, *mandiri*, *bri*, dan *bni* (keterlambatan
-   pencairan uang saku). Metode: *weighted log-odds* dengan prior Dirichlet informatif.
-2. **Aktivitas naik bersama tahap pendaftaran**, 382 sampai 503 post per minggu selama pendaftaran
-   Batch I, lalu turun ke sekitar 50 setelah magang dimulai. Lonjakan tertinggi (594 post, minggu
-   19 Oktober) bertepatan dengan keluhan pencairan uang saku.
-3. **Volume post tidak bisa dipakai sebagai ukuran perhatian publik.** Sebanyak 50 dari 117 hari
-   terkena batas kolektor, termasuk seluruh 20 hari Periode 2, dan 18 sampai 25 Oktober pernah
-   diambil ulang dengan batas lebih tinggi.
-4. ***Engagement* sangat timpang dan dipengaruhi umur post.** Median like 15, 40, dan 1 untuk
-   Periode 1, 2, dan 3, tetapi metrik diambil sekali pada 26 Oktober, saat post Periode 3 baru
-   berumur sekitar 5 hari. 1% post teratas memegang 38% sampai 61% seluruh like.
-5. **Hashtag jarang dipakai** (`#maganghub` hanya di 10,9% post). Hashtag kampanye
-   `#2tahunkonkrit` dan `#jagaindonesia` hanya muncul di Periode 3.
+![Gambar 1. Post per minggu](tk3/gambar/g1_post_mingguan.png)
+
+Aktivitas naik bersama tahap pendaftaran: 382 sampai 503 post per minggu selama pendaftaran
+Batch I, lalu turun ke sekitar 50 setelah magang dimulai. Lonjakan tertinggi (594 post, minggu
+19 Oktober) bertepatan dengan keluhan pencairan uang saku. Batang berarsir menandai minggu yang
+setiap harinya terkena batas kolektor (seluruh Periode 2 dan minggu terakhir), jadi tinggi
+batang **tidak** bisa dipakai untuk membandingkan besarnya perhatian publik antarperiode.
+
+**Gambar 2.** Median like per periode.
+
+![Gambar 2. Like per periode](tk3/gambar/g2_like_periode.png)
+
+*Engagement* sangat timpang: 1% post teratas memegang 38% sampai 61% seluruh like, sehingga
+median lebih tepat daripada rata-rata. Median like Periode 3 hanya 1 karena metrik diambil sekali
+pada 26 Oktober, saat post Periode 3 baru berumur sekitar 5 hari. *Engagement* Periode 3 tidak
+bisa dibandingkan dengan periode lain.
+
+**Gambar 3.** Istilah paling khas tiap periode.
+
+![Gambar 3. Istilah khas per periode](tk3/gambar/g3_istilah_khas.png)
+
+Fokus percakapan bergeser dari kelayakan akun (*merah*, *eligible*, *pddikti*) ke pencairan uang
+saku (*cair*, *uang*, *saku*, *mandiri*, *bni*). Istilah Periode 3 jauh lebih khas (z sampai
+6,87) daripada Periode 2, yang isinya campuran wawancara, doa menunggu hasil, serta gaji dan
+APBN (z di bawah 2,5). Metodenya *weighted log-odds* dengan prior Dirichlet informatif
+[Monroe dkk. 2008], dan ini analisis kata, bukan topik.
+
+Hashtag jarang dipakai (`#maganghub` hanya di 10,9% post), sehingga analisis konten memakai teks.
+Hashtag kampanye `#2tahunkonkrit` dan `#jagaindonesia` hanya muncul di Periode 3.
 
 Angka lengkap, cara membaca tiap tabel dan grafik, serta batasannya ada di
 [tk3/README.md](tk3/README.md).
@@ -121,7 +137,10 @@ python -m venv .venv
 ```
 
 `01_data_deskriptif.py` berhenti dengan `AssertionError` bila jumlah antartahap tidak cocok, dan
-menghasilkan berkas yang sama setiap kali dijalankan. `cek_angka_readme.py` memeriksa hash data
+menghasilkan berkas yang sama setiap kali dijalankan. Skrip ini sudah diuji tanpa peringatan
+(`python -W error`) dengan dua kombinasi: pandas 2.3.3, numpy 2.3.4, matplotlib 3.10.7, dan
+pandas 3.1.2, numpy 2.4.6, matplotlib 3.11.2 (versi di `requirements-tk3.txt`). Semua CSV
+keluarannya identik; gambar PNG hanya berbeda byte karena versi matplotlib. `cek_angka_readme.py` memeriksa hash data
 mentah dan jumlah TK2 terhadap *snapshot*. Versi library untuk pemodelan topik dan sentimen ada di
 [`requirements-tk3.txt`](requirements-tk3.txt); torch dipasang terpisah dari indeks CPU:
 
@@ -177,6 +196,31 @@ deskriptif di atas menunjukkan beberapa hal yang perlu dicek pada hasil topik: k
 pencairan uang saku di Periode 3, konten kampanye dengan hashtag `#2tahunkonkrit`, dan akun
 *menfess* dengan 105 post yang mewakili kiriman banyak orang.
 
+## Keputusan yang masih terbuka
+
+Dua keputusan berikut sengaja dibiarkan terbuka. Datanya sudah tersedia, dan keputusan diambil
+setelah melihat hasil topik dan sentimen.
+
+1. **Mempertahankan pengecualian akun lembaga selain bank (160 post).** Rencana awal hanya
+   mengeluarkan akun layanan bank. Akun pemerintah, media, dan organisasi ikut dikeluarkan karena
+   RQ menanyakan sikap publik. Bila keputusan ini dibatalkan, hapus baris beralasan
+   `akun_lembaga_pemerintah`, `akun_media`, dan `akun_organisasi` dari `pengecualian.csv`, lalu
+   jalankan ulang `01_data_deskriptif.py`. Dataset akan menjadi 4.108 post, dan semua analisis
+   lanjutan perlu diulang.
+2. **Akun di perbatasan yang saat ini dipertahankan.**
+   - Tiga akun informasi (kampus, lowongan, dan berita politik) dengan total 22 post. Isinya
+     mirip berita, tetapi akunnya bukan lembaga resmi.
+   - 31 post dari 24 akun dengan hashtag kampanye `#2tahunkonkrit` atau `#jagaindonesia`, semuanya
+     23 September sampai 19 Oktober (Periode 3). Isinya mendukung program dan bisa menggeser
+     sentimen Periode 3 ke arah positif.
+   - Satu akun *menfess* lowongan kerja dengan 105 post (78 di Periode 1). Satu akun ini mewakili
+     kiriman banyak orang, tetapi bisa mendominasi satu topik.
+
+   Pilihannya: tetap dipertahankan dan dicatat sebagai batasan, dikeluarkan, atau diuji sebagai
+   analisis sensitivitas (hitung ulang proporsi tanpa kelompok ini, tanpa melatih ulang model).
+   Analisis sensitivitas adalah pilihan yang paling aman karena tidak mengubah dataset yang sudah
+   dikunci.
+
 ## Etika dan privasi
 
 - Pengumpulan tidak menyamarkan otomatisasi, tidak menyalin *cookie*, dan berhenti ketika
@@ -198,3 +242,9 @@ pencairan uang saku di Periode 3, konten kampanye dengan hashtag `#2tahunkonkrit
    dengan nama yang tidak biasa mungkin masih tersisa.
 6. Presisi filter diukur oleh satu peninjau; kesepakatan antarpeninjau untuk filter TK2 belum
    tersedia.
+
+## Rujukan
+
+- Burt L. Monroe, Michael P. Colaresi, and Kevin M. Quinn. 2008. Fightin' Words: Lexical Feature
+  Selection and Evaluation for Identifying the Content of Political Conflict. *Political Analysis*
+  16, 4 (2008), 372–403. https://doi.org/10.1093/pan/mpn018

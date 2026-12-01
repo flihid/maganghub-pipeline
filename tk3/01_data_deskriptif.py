@@ -43,6 +43,9 @@ PERISTIWA = [
     ("2026-09-03", "B2: daftar peserta"),
     ("2026-09-18", "B2: pengumuman"),
 ]
+# Palet kategoris 3 seri, sudah dicek pemisahan buta warna; teks memakai tinta, bukan warna seri.
+WARNA = {"Periode 1": "#2a78d6", "Periode 2": "#eb6834", "Periode 3": "#1baf7a"}
+TINTA, TINTA_2, GRID, GARIS, PERMUKAAN = "#0b0b0b", "#52514e", "#e8e7e3", "#bdbcb6", "#ffffff"
 AMBIL_ULANG = ("2026-10-18", "2026-10-25")  # rentang yang pernah diambil ulang dengan batas lebih tinggi
 STOP_KUERI = {"maganghub", "magang", "hub"}
 POLA_TOKEN = re.compile(r"(?u)\b[a-z][a-z]+\b")
@@ -69,7 +72,7 @@ def ribuan(n):
 
 
 def tgl_id(d):
-    return f"{d.day:02d} {BULAN[d.month - 1]}"
+    return f"{d.day} {BULAN[d.month - 1]}"
 
 
 def teratas(counter, n):
@@ -79,7 +82,7 @@ def teratas(counter, n):
 
 def senin(tanggal):
     t = pd.to_datetime(tanggal)
-    return (t - pd.to_timedelta(t.dt.weekday, unit="D")).dt.strftime("%Y-%m-%d")
+    return (t - pd.to_timedelta(t.dt.day_of_week, unit="D")).dt.strftime("%Y-%m-%d")
 
 
 def kunci_dataset():
@@ -126,6 +129,7 @@ def tabel_persiapan(keluar):
         baris.append(r)
     t = pd.DataFrame(baris)
     unik, lolos, akhir = (t.loc[i, ["total", *URUT]].astype(int) for i in (0, 3, len(t) - 1))
+    t = t.astype(object)  # baris persentase berupa teks
     for nama, pembilang in [("Persen post unik yang lolos filter TK2", lolos),
                             ("Persen post unik yang masuk dataset final", akhir)]:
         t.loc[len(t)] = [nama, *[f"{100 * pembilang[k] / unik[k]:.1f}" for k in unik.index]]
@@ -164,39 +168,79 @@ def mingguan(final):
     m["minggu_tidak_penuh"] = m["hari_terkumpul"] < 7
     tulis(m, "mingguan.csv")
 
-    fig, (ax, ax2) = plt.subplots(2, 1, figsize=(10, 6), sharex=True, gridspec_kw={"height_ratios": [3, 1]})
-    warna = ["#9e9e9e" if t else ("#d98c3a" if u else "#3a6ea5")
-             for t, u in zip(m["minggu_tidak_penuh"], m["terdampak_ambil_ulang"])]
-    ax.bar(mulai, m["post"], width=6, align="edge", color=warna)
-    for tgl in ["2026-09-01", "2026-09-21"]:
-        for a in (ax, ax2):
-            a.axvline(pd.Timestamp(tgl), color="black", ls="--", lw=1)
-    atas = m["post"].max()
-    for nama, a, b in PERIODE.values():
-        ax.text(pd.Timestamp(a) + (pd.Timestamp(b) - pd.Timestamp(a)) / 2, atas * 1.13, nama,
-                ha="center", fontsize=9, weight="bold")
-    for i, (t, label) in enumerate(PERISTIWA):
-        ax.axvline(pd.Timestamp(t), color="#2e7d32", ls=":", lw=1)
-        ax.text(pd.Timestamp(t), atas * (0.98 - 0.09 * (i % 3)), " " + label, fontsize=7, color="#2e7d32", va="top")
-    ax.set_ylim(0, atas * 1.2)
-    ax.set_ylabel("Jumlah post per minggu")
-    ax.set_title(f"Post X per minggu (Senin–Minggu), dataset final n = {ribuan(len(final))}")
-    fig.legend(handles=[Patch(color="#3a6ea5", label="minggu penuh"),
-                       Patch(color="#9e9e9e", label="minggu tidak penuh (awal/akhir data)"),
-                       Patch(color="#d98c3a", label="mencakup 18–25 Okt (diambil ulang)")],
-              fontsize=8, loc="lower center", ncol=3, frameon=False)
-    ax2.bar(mulai, m["hari_kena_batas"], width=6, align="edge", color="#b23b3b")
-    ax2.set_ylabel("Hari kena\nbatas kolektor", fontsize=8)
-    ax2.set_ylim(0, 7)
-    ax2.set_yticks([0, 2, 4, 7])
-    ax2.xaxis.set_major_formatter(plt.FuncFormatter(lambda x, _: tgl_id(mdates.num2date(x))))
-    ax2.xaxis.set_major_locator(mdates.WeekdayLocator(byweekday=0, interval=2))
-    plt.setp(ax2.get_xticklabels(), rotation=45, ha="right", fontsize=8)
-    ax2.set_xlabel("Minggu (tanggal Senin, WIB)")
-    fig.tight_layout(rect=(0, 0.04, 1, 1))
-    fig.savefig(GAMBAR / "g1_post_mingguan.png", dpi=300)
-    plt.close(fig)
+    gambar_mingguan(m, len(final))
     return m
+
+
+def gaya(ax):
+    for s in ("top", "right", "left"):
+        ax.spines[s].set_visible(False)
+    ax.spines["bottom"].set_color(GARIS)
+    ax.tick_params(colors=TINTA_2, labelsize=8, length=0)
+    ax.grid(axis="y", color=GRID, lw=0.6)
+    ax.set_axisbelow(True)
+
+
+def judul(fig, utama, sub):
+    fig.text(0.012, 0.975, utama, fontsize=11, weight="bold", color=TINTA, va="top")
+    fig.text(0.012, 0.915, sub, fontsize=8.5, color=TINTA_2, va="top")
+
+
+def gambar_mingguan(m, n_final):
+    mulai = pd.to_datetime(m["minggu"])
+    kamis = mulai + pd.Timedelta(days=3)  # warna mengikuti periode yang memuat sebagian besar hari minggu itu
+    periode = [next((nama for nama, a, b in PERIODE.values() if pd.Timestamp(a) <= k <= pd.Timestamp(b)),
+                    "Periode 1") for k in kamis]
+    terpotong = (m["hari_kena_batas"] == 7) & ~m["minggu_tidak_penuh"]
+
+    fig, ax = plt.subplots(figsize=(7.2, 3.9))
+    fig.subplots_adjust(left=0.07, right=0.985, top=0.74, bottom=0.2)
+    for x, y, p, arsir in zip(mulai, m["post"], periode, terpotong):
+        ax.bar(x + pd.Timedelta(hours=12), y, width=6, align="edge", color=WARNA[p], lw=0,
+               edgecolor=PERMUKAAN, hatch="////" if arsir else None)
+    gaya(ax)
+    puncak = m["post"].max()
+    ax.set_ylim(0, puncak * 1.22)
+    ax.set_ylabel("Post per minggu", fontsize=8.5, color=TINTA_2)
+
+    sebelum_p2 = mulai < pd.Timestamp("2026-08-31")
+    di_p2 = (mulai >= pd.Timestamp("2026-08-31")) & (mulai < pd.Timestamp("2026-09-21"))
+    for i in [m["post"].idxmax(), m.loc[sebelum_p2, "post"].idxmax(), m.loc[di_p2, "post"].idxmax()]:
+        ax.text(mulai[i] + pd.Timedelta(days=3.5), m.loc[i, "post"] + puncak * 0.02, ribuan(m.loc[i, "post"]),
+                ha="center", va="bottom", fontsize=8, color=TINTA, zorder=5,
+                bbox={"boxstyle": "square,pad=0.1", "fc": PERMUKAAN, "ec": "none"})
+    awal = m.index[m["minggu_tidak_penuh"]][0]
+    ax.text(mulai[awal] + pd.Timedelta(days=3.5), m.loc[awal, "post"] + puncak * 0.02, "5 hari",
+            ha="center", va="bottom", fontsize=7, color=TINTA_2)
+    akhir = m["post"].idxmax()
+    ax.annotate("termasuk pengambilan\nulang 18–25 Okt", xy=(mulai[akhir], puncak * 0.8),
+                xytext=(mulai[akhir] - pd.Timedelta(days=15), puncak * 0.6), fontsize=7, color=TINTA_2,
+                ha="center", arrowprops={"arrowstyle": "-", "color": TINTA_2, "lw": 0.6})
+
+    for i, (t, _) in enumerate(PERISTIWA, start=1):
+        x = pd.Timestamp(t) + pd.Timedelta(hours=12)
+        ax.plot([x, x], [0, puncak * 1.12], color=TINTA_2, lw=0.6, ls=(0, (2, 2)), zorder=1)
+        ax.scatter([x], [puncak * 1.15], s=95, color=PERMUKAAN, edgecolor=TINTA_2, lw=0.7, zorder=3)
+        ax.text(x, puncak * 1.15, str(i), ha="center", va="center", fontsize=6.5, color=TINTA, zorder=4)
+
+    ax.xaxis.set_major_locator(mdates.MonthLocator())
+    ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda x, _: tgl_id(mdates.num2date(x))))
+    ax.set_xlim(pd.Timestamp("2026-06-28"), pd.Timestamp("2026-10-27"))
+
+    judul(fig, "Post naik saat pendaftaran dibuka dan saat uang saku terlambat cair",
+          f"Jumlah post X per minggu (Senin–Minggu, WIB), dataset final n = {ribuan(n_final)}")
+    tangan = [Patch(color=WARNA[p], label=f"{p} ({tgl_id(pd.Timestamp(a))}–{tgl_id(pd.Timestamp(b))})")
+              for p, a, b in PERIODE.values()]
+    tangan.append(Patch(facecolor=TINTA_2, edgecolor=PERMUKAAN, hatch="////", lw=0,
+                        label="semua hari terkena batas kolektor"))
+    fig.legend(handles=tangan, loc="upper left", bbox_to_anchor=(0.005, 0.86), ncol=4, fontsize=7.2,
+               frameon=False, handlelength=1.2, columnspacing=1.2)
+    catatan = ("Jadwal: (1) 15 Jul daftar peserta Batch I   (2) 7 Agu pengumuman Batch I   (3) 10 Agu mulai magang Batch I\n"
+               "(4) 21 Agu daftar mitra Batch 2   (5) 3 Sep daftar peserta Batch 2   (6) 18 Sep pengumuman Batch 2\n"
+               "Batang berarsir: kolektor terkena batas setiap hari, jumlah sebenarnya bisa lebih besar.")
+    fig.text(0.012, 0.02, catatan, fontsize=6.8, color=TINTA_2, va="bottom")
+    fig.savefig(GAMBAR / "g1_post_mingguan.png", dpi=300, facecolor=PERMUKAAN)
+    plt.close(fig)
 
 
 def engagement(final):
@@ -221,23 +265,64 @@ def engagement(final):
     t = pd.DataFrame(baris)
     tulis(t, "engagement_periode.csv")
 
-    fig, ax = plt.subplots(figsize=(7, 4.5))
-    data = [np.log1p(d.loc[d["periode"] == p, "n_like"].dropna()) for p in URUT]
-    ax.boxplot(data, showfliers=True, flierprops={"markersize": 2, "alpha": .3})
-    umur = t.set_index("periode")["umur_post_saat_metrik_median_hari"]
-    ax.set_xticks([1, 2, 3], [f"{p}\nn = {ribuan(len(x))}\numur post {umur[p]:.0f} hari"
-                              for p, x in zip(URUT, data)])
-    tik = [0, 1, 10, 100, 1000, 10000, 100000]
-    ax.set_yticks(np.log1p(tik), [ribuan(v) for v in tik])
-    for i, p in enumerate(URUT, start=1):
-        med = t.loc[t["periode"] == p, "n_like_median"].iloc[0]
-        ax.text(i + 0.3, np.log1p(med), f"median {med:g}", fontsize=8, va="center")
-    ax.set_ylabel("Jumlah like (skala log1p)")
-    ax.set_title("Sebaran like per periode\n(umur post = median selang dari unggah sampai metrik diambil)", fontsize=10)
-    fig.tight_layout()
-    fig.savefig(GAMBAR / "g2_like_periode.png", dpi=300)
-    plt.close(fig)
+    gambar_like(t)
     return t
+
+
+def gambar_like(t):
+    t = t.set_index("periode")
+    fig, ax = plt.subplots(figsize=(7.2, 2.7))
+    fig.subplots_adjust(left=0.12, right=0.6, top=0.76, bottom=0.2)
+    for y, p in enumerate(reversed(URUT)):
+        q1, med, q3 = (np.log1p(t.loc[p, k]) for k in ("n_like_q1", "n_like_median", "n_like_q3"))
+        ax.plot([q1, q3], [y, y], color=WARNA[p], lw=6, solid_capstyle="round", alpha=0.35)
+        ax.scatter([med], [y], s=70, color=WARNA[p], edgecolor=PERMUKAAN, lw=1.5, zorder=3)
+        ax.text(med, y + 0.28, f"median {t.loc[p, 'n_like_median']:g}", ha="center", fontsize=7.5, color=TINTA)
+        info = (f"n = {ribuan(int(t.loc[p, 'n']))}   umur post {t.loc[p, 'umur_post_saat_metrik_median_hari']:.0f} hari"
+                f"   tanpa like {str(t.loc[p, 'n_like_persen_nol']).replace('.', ',')}%")
+        ax.text(1.03, y, info, transform=ax.get_yaxis_transform(), va="center", fontsize=7.2, color=TINTA_2)
+    ax.set_yticks(range(3), list(reversed(URUT)), fontsize=8.5, color=TINTA)
+    tik = [0, 1, 10, 100, 1000]
+    ax.set_xticks(np.log1p(tik), [ribuan(v) for v in tik])
+    ax.set_xlim(-0.2, np.log1p(1500))
+    ax.set_ylim(-0.6, 2.7)
+    gaya(ax)
+    ax.grid(axis="y", visible=False)
+    ax.grid(axis="x", color=GRID, lw=0.6)
+    ax.set_xlabel("Like per post (skala logaritmik)", fontsize=8, color=TINTA_2)
+    judul(fig, "Like Periode 3 rendah karena post baru berumur sekitar 5 hari saat diambil",
+          "Titik = median, batang = kuartil 1 sampai 3. Metrik diambil sekali pada 26 Oktober 2026.")
+    fig.savefig(GAMBAR / "g2_like_periode.png", dpi=300, facecolor=PERMUKAAN)
+    plt.close(fig)
+
+
+def gambar_istilah(pembeda, final, n_atas=8):
+    """Small multiples istilah paling khas; nama bulan dilewati karena hanya menandai waktu."""
+    bulan = {"juli", "agustus", "september", "oktober", "november"}
+    fig, axes = plt.subplots(1, 3, figsize=(7.2, 3.4))
+    fig.subplots_adjust(left=0.13, right=0.985, top=0.71, bottom=0.17, wspace=0.95)
+    tema = {"Periode 1": "akses dan kelayakan akun", "Periode 2": "wawancara, harapan, dan gaji",
+            "Periode 3": "pencairan uang saku"}
+    for ax, p in zip(axes, URUT):
+        d = pembeda[(pembeda["periode"] == p) & ~pembeda["istilah"].isin(bulan)].head(n_atas).iloc[::-1]
+        ax.barh(d["istilah"], d["persen_post_periode"], color=WARNA[p], height=0.7)
+        for y, v in enumerate(d["persen_post_periode"]):
+            ax.text(v + 0.25, y, f"{v:.1f}%".replace(".", ","), va="center", fontsize=7, color=TINTA)
+        ax.set_xlim(0, pembeda["persen_post_periode"].max() * 1.35)
+        gaya(ax)
+        ax.grid(False)
+        ax.set_xticks([])
+        ax.spines["bottom"].set_visible(False)
+        ax.tick_params(axis="y", labelsize=8, colors=TINTA)
+        n = (final["periode"] == p).sum()
+        ax.set_title(f"{p} (n = {ribuan(n)})\n{tema[p]}", fontsize=8.5, color=TINTA, loc="left")
+    judul(fig, "Fokus percakapan bergeser dari kelayakan akun ke pencairan uang saku",
+          "Istilah paling khas tiap periode; batang = % post periode itu yang memuat istilah")
+    fig.text(0.012, 0.02, "Diurutkan menurut skor z log-odds berbobot dengan prior Dirichlet (Monroe dkk. 2008) terhadap"
+             " dua periode lain.\nNama bulan dilewati. Label tema adalah tafsiran peneliti atas daftar istilah.",
+             fontsize=6.8, color=TINTA_2, va="bottom")
+    fig.savefig(GAMBAR / "g3_istilah_khas.png", dpi=300, facecolor=PERMUKAAN)
+    plt.close(fig)
 
 
 def konten(final):
@@ -254,7 +339,9 @@ def konten(final):
                     for w, k in teratas(c, 20)]
     tulis(pd.DataFrame(tag), "hashtag_teratas.csv")
     tulis(pd.DataFrame(istilah), "istilah_teratas.csv")
-    tulis(istilah_pembeda(final), "istilah_pembeda_periode.csv")
+    pembeda = istilah_pembeda(final)
+    tulis(pembeda, "istilah_pembeda_periode.csv")
+    gambar_istilah(pembeda, final)
 
 
 def istilah_pembeda(final, n_atas=15, min_post=10):
