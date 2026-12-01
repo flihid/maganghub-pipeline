@@ -1,0 +1,15 @@
+topic_id,n,pct,penulis_unik,kata,konfig,nama,status_nama
+-1,810,20.5,646,,leaf_80_reduksi,Outlier,bukan topik
+0,673,17.0,553,"ga, bgt, lolos, allah, keterima, alhamdulillah, daftar, semoga, aamiin, yaallah",leaf_80_reduksi,Reaksi umum dan harapan lolos,usulan
+1,396,10.0,338,"perusahaan, gaji, kerja, anak, ga, pemerintah, umr, program, gak, kalian",leaf_80_reduksi,"Gaji, perusahaan, dan peluang kerja",usulan
+2,390,9.9,320,"web, verifikasi, data, cek, verif, coba, ga, eligible, akun, daftar",leaf_80_reduksi,Kendala web dan verifikasi akun,usulan
+3,226,5.7,188,"interview, lolos, ga, perusahaan, semoga, lancar, wawancara, user, hr, seleksi",leaf_80_reduksi,Wawancara dan rekrutmen,usulan
+4,178,4.5,170,"gak, ga, anak, keterima, liat, lolos, ikut, orang, sampe, daftar",leaf_80_reduksi,Cerita dan reaksi seputar kelolosan,usulan
+5,218,5.5,181,"batch, daftar, ikut, tahun, ga, kalian, bulan, september, semoga, sebelumnya",leaf_80_reduksi,Minat dan info antarbatch,usulan
+6,193,4.9,144,"lulus, pddikti, alumni, daftar, ijazah, ga, wisuda, lulusan, belum, ikut",leaf_80_reduksi,Syarat kelulusan dan data PDDikti,usulan
+7,136,3.4,85,"nasional, program, peserta, kerja, ribu, indonesia, dibuka, tahun, resmi, pendaftaran",leaf_80_reduksi,Informasi dan promosi program,usulan
+8,167,4.2,139,"pengalaman, kerja, fresh, job, lebih, banget, kuliah, bulan, lulus, punya",leaf_80_reduksi,Pengalaman kerja dan kondisi lulusan baru,usulan
+9,150,3.8,132,"pengumuman, kabar, hari, baik, nunggu, semoga, deg, besok, ga, sampe",leaf_80_reduksi,Menunggu pengumuman dan kabar,usulan
+10,123,3.1,109,"uang, saku, cair, mandiri, bank, bri, bni, kapan, sakunya, gaji",leaf_80_reduksi,Pencairan uang saku,usulan
+11,132,3.3,123,"allah, semoga, lolos, aamiin, bismillah, hamba, tuhan, rezeki, orang, keterima",leaf_80_reduksi,Doa dan harapan diterima,usulan
+12,156,4.0,137,"batch, lolos, semoga, bismillah, aamiin, allah, keterima, yaallah, tiap, angkatan",leaf_80_reduksi,Doa lolos dalam batch tertentu,usulan

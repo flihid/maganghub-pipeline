@@ -1,0 +1,16 @@
+konfig,n_post,metode,min_cluster_size,min_samples,n_topik,outlier_pct,topik_terbesar_pct,topik_terkecil_n,topik_kurang_kata,npmi,diversity,lolos_patokan,min_df_per_post,umap,seed,detik,ambang_reduksi,ruang,n_clusters
+leaf_15,3948,hdbscan_leaf,15.0,5.0,56,50.4,3.9,15,0,-0.1111,0.734,False,2,n_neighbors=15;n_components=5;min_dist=0.0;metric=cosine,42,1,,,
+leaf_25,3948,hdbscan_leaf,25.0,5.0,38,50.6,3.9,25,0,-0.0801,0.721,False,2,n_neighbors=15;n_components=5;min_dist=0.0;metric=cosine,42,1,,,
+leaf_40,3948,hdbscan_leaf,40.0,5.0,23,51.8,4.4,42,0,-0.0442,0.691,False,2,n_neighbors=15;n_components=5;min_dist=0.0;metric=cosine,42,1,,,
+leaf_60,3948,hdbscan_leaf,60.0,5.0,17,44.2,8.0,60,0,0.0025,0.665,False,2,n_neighbors=15;n_components=5;min_dist=0.0;metric=cosine,42,1,,,
+leaf_80,3948,hdbscan_leaf,80.0,5.0,13,38.4,15.0,80,0,0.0482,0.685,True,2,n_neighbors=15;n_components=5;min_dist=0.0;metric=cosine,42,1,,,
+leaf_60_reduksi,3948,hdbscan_leaf,60.0,5.0,17,24.9,10.2,76,0,0.026,0.676,True,2,n_neighbors=15;n_components=5;min_dist=0.0;metric=cosine,42,1,0.1,,
+leaf_80_reduksi,3948,hdbscan_leaf,80.0,5.0,13,20.5,17.0,123,0,0.0685,0.654,True,2,n_neighbors=15;n_components=5;min_dist=0.0;metric=cosine,42,1,0.1,,
+kmeans_8,3948,kmeans,,,8,0.0,21.0,6,1,,0.623,False,2,n_neighbors=15;n_components=5;min_dist=0.0;metric=cosine,42,0,,umap,8.0
+kmeans_10,3948,kmeans,,,10,0.0,16.6,6,1,,0.619,False,2,n_neighbors=15;n_components=5;min_dist=0.0;metric=cosine,42,0,,umap,10.0
+kmeans_12,3948,kmeans,,,12,0.0,13.7,6,1,,0.598,False,2,n_neighbors=15;n_components=5;min_dist=0.0;metric=cosine,42,0,,umap,12.0
+kmeans_15,3948,kmeans,,,15,0.0,11.3,6,1,,0.592,False,2,n_neighbors=15;n_components=5;min_dist=0.0;metric=cosine,42,0,,umap,15.0
+kmeans_asli_8,3948,kmeans,,,8,0.0,17.5,230,0,0.0337,0.562,True,2,n_neighbors=15;n_components=5;min_dist=0.0;metric=cosine,42,22,,embedding,8.0
+kmeans_asli_10,3948,kmeans,,,10,0.0,13.5,194,0,0.0198,0.57,True,2,n_neighbors=15;n_components=5;min_dist=0.0;metric=cosine,42,48,,embedding,10.0
+kmeans_asli_12,3948,kmeans,,,12,0.0,11.6,158,0,0.0187,0.633,True,2,n_neighbors=15;n_components=5;min_dist=0.0;metric=cosine,42,14,,embedding,12.0
+kmeans_asli_15,3948,kmeans,,,15,0.0,10.9,76,0,0.0551,0.613,True,2,n_neighbors=15;n_components=5;min_dist=0.0;metric=cosine,42,19,,embedding,15.0
