@@ -1,0 +1,15 @@
+tahap,total,Periode 1,Periode 2,Periode 3
+1. Post unik hasil pengumpulan TK2,5257,2473,936,1848
+2. Dikeluarkan filter relevansi/promosi TK2,974,122,36,816
+"3. Pending (peninjau ragu), tidak dipakai",20,6,5,9
+4. Lolos filter TK2 (model-ready),4263,2345,895,1023
+"5. Akun resmi, daftar config.py TK2",78,57,1,20
+"6. Akun media, daftar config.py TK2",23,14,1,8
+7. TK3 akun_bank_promosi,1,0,0,1
+8. TK3 akun_layanan_bank,53,0,0,53
+9. TK3 akun_lembaga_pemerintah,65,41,3,21
+10. TK3 akun_media,87,55,3,29
+11. TK3 akun_organisasi,8,6,1,1
+12. Dataset final TK3,3948,2172,886,890
+Persen post unik yang lolos filter TK2,81.1,94.8,95.6,55.4
+Persen post unik yang masuk dataset final,75.1,87.8,94.7,48.2

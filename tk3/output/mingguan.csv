@@ -1,0 +1,18 @@
+minggu,post,hash_penulis,hari_terkumpul,hari_kena_batas,periode,terdampak_ambil_ulang,minggu_tidak_penuh
+2026-06-29,88,56,5,2,Periode 1,False,True
+2026-07-06,45,30,7,0,Periode 1,False,False
+2026-07-13,382,258,7,3,Periode 1,False,False
+2026-07-20,462,330,7,3,Periode 1,False,False
+2026-07-27,444,324,7,3,Periode 1,False,False
+2026-08-03,503,378,7,4,Periode 1,False,False
+2026-08-10,132,108,7,2,Periode 1,False,False
+2026-08-17,55,49,7,0,Periode 1,False,False
+2026-08-24,46,40,7,1,Periode 1,False,False
+2026-08-31,373,276,7,7,"Periode 1, Periode 2",False,False
+2026-09-07,291,238,7,7,Periode 2,False,False
+2026-09-14,237,193,7,7,Periode 2,False,False
+2026-09-21,88,80,7,2,Periode 3,False,False
+2026-09-28,52,47,7,0,Periode 3,False,False
+2026-10-05,39,36,7,0,Periode 3,False,False
+2026-10-12,117,104,7,2,Periode 3,True,False
+2026-10-19,594,468,7,7,Periode 3,True,False

@@ -1,0 +1,264 @@
+# TK3: analisis data X MagangHub
+
+Folder ini memuat kode dan keluaran Tugas Kelompok 3 (CSIE604284 Analitika Media Sosial). TK3
+hanya membaca hasil TK2 di `data/processed/preprocess_20261026_3067bfd95e/` dan tidak menjalankan
+ulang pengumpulan maupun *preprocessing*. Pembagian tugas dan aturan bersama ada di
+[README utama](../README.md).
+
+**Status 1 Desember 2026:** dataset final dan *descriptive analytics* selesai.
+`output/dataset_final.csv` sudah dikunci dengan **3.948 post**. Pemodelan topik, klasifikasi
+sentimen, dan evaluasinya belum ada di folder ini.
+
+## 1. Struktur
+
+```
+tk3/
+├── 01_data_deskriptif.py      kunci dataset final, statistik deskriptif, grafik
+├── output/
+│   ├── pengecualian.csv       MASUKAN: daftar post yang dikeluarkan, hasil pembacaan manual
+│   ├── dataset_final.csv      post_id, tanggal_wib, fase, periode, minggu (3.948 baris)
+│   ├── tabel_persiapan.csv    jumlah tiap tahap, dari 5.257 post unik sampai 3.948
+│   ├── ringkasan_periode.csv  post, hash penulis, post per hari, jenis post per periode
+│   ├── deskriptif.csv         hasil validasi dan konsentrasi penulis
+│   ├── mingguan.csv           post per minggu dan hari yang terkena batas kolektor
+│   ├── engagement_periode.csv like, repost, reply per periode, termasuk umur post
+│   ├── hashtag_teratas.csv    15 hashtag teratas per periode
+│   ├── istilah_teratas.csv    20 istilah tersering per periode
+│   └── istilah_pembeda_periode.csv  istilah khas per periode (log-odds berbobot)
+├── gambar/
+│   ├── g1_post_mingguan.png   300 dpi
+│   └── g2_like_periode.png    300 dpi
+└── lokal/                     tidak di-commit: teks anotasi dan cache embedding
+```
+
+Tidak ada teks post atau `user_hash` di keluaran yang di-commit. Teks lengkap dibaca lewat
+`post_id` dari berkas TK2.
+
+## 2. Dependensi dan cara menjalankan
+
+Daftar versi tim ada di [`requirements-tk3.txt`](../requirements-tk3.txt). Skrip `01_data_deskriptif.py`
+hanya memakai pandas, numpy, dan matplotlib. Skrip ini dijalankan dan diuji dengan **Python 3.13.9,
+pandas 2.3.3, numpy 2.3.4, dan matplotlib 3.10.7** di Windows. Kombinasi pandas 3.x di
+`requirements-tk3.txt` belum diuji untuk skrip ini.
+
+Jalankan dari root repo:
+
+```powershell
+python tk3/01_data_deskriptif.py
+```
+
+Skrip berhenti dengan `AssertionError` bila jumlah basis bukan 4.162, ada `post_id` di
+`pengecualian.csv` yang tidak ada di basis, rentang tanggal tidak cocok dengan periode, atau
+tabel persiapan tidak sama dengan dataset final. Hasilnya deterministik: menjalankan ulang
+menghasilkan berkas yang sama.
+
+Urutan seluruh TK3:
+
+| Urutan | Analisis | Perintah | Butuh | Status |
+|---:|---|---|---|---|
+| 1 | Dataset final dan deskriptif | `python tk3/01_data_deskriptif.py` | berkas TK2, `pengecualian.csv` | selesai |
+| 2 | Topik dan sentimen | `tk3/02_topik.py`, `tk3/03_sentimen.py` | `dataset_final.csv` | belum |
+| 3 | Gabungan hasil | `tk3/04_gabung.py` | keluaran langkah 2 | belum |
+| 4 | Evaluasi | `tk3/05_evaluasi.py` | label manual, keluaran langkah 2 | belum |
+
+Baris 2 sampai 4 dilengkapi beserta konfigurasi modelnya setelah analisis selesai.
+
+## 3. Dataset final
+
+### Tahapan
+
+| Tahap | Total | P1 | P2 | P3 |
+|---|---:|---:|---:|---:|
+| Post unik hasil pengumpulan TK2 | 5.257 | 2.473 | 936 | 1.848 |
+| Dikeluarkan filter relevansi/promosi TK2 | 974 | 122 | 36 | 816 |
+| Pending (peninjau ragu), tidak dipakai | 20 | 6 | 5 | 9 |
+| Lolos filter TK2 (*model-ready*) | 4.263 | 2.345 | 895 | 1.023 |
+| Akun resmi, daftar `config.py` TK2 | 78 | 57 | 1 | 20 |
+| Akun media, daftar `config.py` TK2 | 23 | 14 | 1 | 8 |
+| TK3: akun layanan bank | 53 | 0 | 0 | 53 |
+| TK3: unggahan promosi bank | 1 | 0 | 0 | 1 |
+| TK3: akun lembaga pemerintah | 65 | 41 | 3 | 21 |
+| TK3: akun media | 87 | 55 | 3 | 29 |
+| TK3: akun organisasi (partai, universitas, BUMN, perusahaan) | 8 | 6 | 1 | 1 |
+| **Dataset final TK3** | **3.948** | **2.172** | **886** | **890** |
+| Persen post unik yang masuk dataset final | 75,1% | 87,8% | 94,7% | 48,2% |
+
+Sumber: `output/tabel_persiapan.csv`. P1, P2, dan P3 adalah Periode 1, 2, dan 3.
+
+### Mengapa 214 post dikeluarkan lagi
+
+Pertanyaan penelitian menanyakan sikap **publik**. Daftar akun resmi dan media TK2 hanya memuat
+satu akun pemerintah (`kemnakerri`) dan beberapa media nasional, sehingga banyak akun lembaga
+masih lolos. Unggahan lembaga berisi pengumuman, berita, atau promosi program, bukan opini
+warganet, dan akan menggeser hasil sentimen ke arah netral atau positif.
+
+Aturannya: post dikeluarkan bila **akunnya** jelas milik lembaga, yaitu instansi pemerintah
+(kementerian, lapas, rutan, bapas, kantor pertanahan, kantor imigrasi, polres), media berita,
+partai, universitas, BUMN, atau perusahaan, termasuk layanan pelanggan bank. Keputusan dibuat
+per akun, bukan per isi post. Keluhan warganet tentang bank tetap dipertahankan. Daftar
+lengkapnya ada di `output/pengecualian.csv` (kolom `post_id`, `alasan`, `catatan`).
+
+Akun lembaga dicari lewat tiga penelusuran, lalu setiap akun yang tertangkap dibaca isinya:
+
+1. Pola `livin|sahabat|sobat bri`: 65 kandidat. Sebanyak 51 post berasal dari
+   akun layanan pelanggan Bank Mandiri, BRI, dan BTN, ditambah 1 unggahan promosi BRI. Dua post
+   lain dari akun yang sama tidak memuat pola itu tetapi ikut dikeluarkan. Sisanya keluhan
+   pengguna atau unggahan instansi pemerintah yang ditangani di butir 2.
+2. Pola nama akun dan hashtag lembaga (misalnya `lapas`, `rutan`, `kantah`, `atrbpn`, `kemen`,
+   `#SobATRBPN`, `#Kemenimipas`).
+3. Akun dengan minimal 2 post yang 80% atau lebih berupa unggahan asli bertautan, ciri khas akun
+   berita.
+
+Akun informasi lowongan, akun *menfess* (kiriman anonim), dan akun yang menulis bernada
+kampanye tetap dipertahankan, karena bukan akun lembaga resmi. Penelusuran ini tidak menjamin
+semua akun lembaga tertangkap. Akun lembaga dengan nama dan pola tulisan yang tidak biasa
+mungkin masih tersisa.
+
+### Hasil validasi (3.948 post)
+
+| Pemeriksaan | Hasil |
+|---|---|
+| `post_id` unik | ya |
+| Rentang tanggal WIB | 1 Juli sampai 25 Oktober 2026, sesuai batas periode |
+| Teks kosong (`text_sentiment`, `text_embedding`) | 0 |
+| `text_topic_repr` kosong | 1 post |
+| `content_type` dan `n_quote` kosong | 44 post, semuanya Periode 3 dari kolektor browser yang tidak mencatat jenis post; nilai kosong **bukan 0** |
+| `text_truncated` tidak diketahui | 3.904 post, yaitu semua post dari `twscrape` yang tidak mengisi kolom ini |
+| Post dalam grup teks identik | 26 post dalam 9 grup, dipertahankan karena ID berbeda |
+| Hash penulis unik | 2.299; 1.673 di antaranya hanya punya 1 post |
+| Porsi 10 hash teraktif | 7,1% post; satu hash menyumbang 105 post |
+
+Hash teraktif adalah akun *menfess* lowongan kerja. Satu hash di akun semacam ini mewakili
+kiriman banyak orang, sehingga jumlah hash tidak sama dengan jumlah orang.
+
+## 4. Jadwal program (sudah dicek 1 Desember 2026)
+
+| Batch | Kegiatan | Tanggal | Sumber |
+|---|---|---|---|
+| Batch I Angkatan 2 | Pendaftaran perusahaan dan K/L | 29 Juni sampai 15 Juli | Kompas TV |
+| Batch I Angkatan 2 | Pendaftaran peserta | 15 sampai 28 Juli | Kompas TV |
+| Batch I Angkatan 2 | Seleksi oleh penyelenggara | 29 Juli sampai 5 Agustus | Kompas TV |
+| Batch I Angkatan 2 | Pengumuman peserta | 7 Agustus | Kompas TV |
+| Batch I Angkatan 2 | Hari pertama magang | 10 Agustus | Kompas TV |
+| Batch 2 Angkatan II | Pendaftaran mitra | 21 sampai 31 Agustus | CNBC Indonesia |
+| Batch 2 Angkatan II | Verifikasi mitra | 1 sampai 3 September | CNBC Indonesia |
+| Batch 2 Angkatan II | Pendaftaran peserta | 3 sampai 8 September | CNBC Indonesia |
+| Batch 2 Angkatan II | Rekrutmen dan pengusulan | 9 sampai 15 September | CNBC Indonesia |
+| Batch 2 Angkatan II | Seleksi dan penetapan | 16 sampai 18 September | CNBC Indonesia |
+| Batch 2 Angkatan II | Pengumuman hasil seleksi | 18 September | CNBC Indonesia |
+
+Rujukan ACM untuk daftar pustaka:
+
+- Dian Nita. 2026. Timeline Pemagangan Nasional 2026 Batch I, Pendaftaran Peserta Dibuka Kapan?
+  *Kompas TV*, 30 Juni 2026. Diakses 1 Desember 2026 dari
+  https://www.kompas.tv/ekonomi/677997/timeline-pemagangan-nasional-2026-batch-i-pendaftaran-peserta-dibuka-kapan
+- Tim Redaksi CNBC Indonesia. 2026. MagangHub Batch 2 Dibuka, Ini Jadwal Lengkapnya! *CNBC
+  Indonesia*, 23 Agustus 2026. Diakses 1 Desember 2026 dari
+  https://www.cnbcindonesia.com/news/20260823131622-4-761616/maganghub-batch-2-dibuka-ini-jadwal-lengkapnya
+
+Yang **belum terverifikasi**: tanggal mulai magang Batch 2 (artikel CNBC berhenti di
+pengumuman, jadi tanggal mulai magang Batch 2 belum punya sumber) dan seluruh jadwal
+Batch 3. Grafik `g1` hanya menandai tanggal yang sudah dicek. Kedua artikel mengutip kanal
+Kemnaker, jadi bila sempat, rujuk siaran pers Kemnaker sebagai sumber primer.
+
+## 5. Hasil descriptive analytics dan cara membacanya
+
+Bahan untuk bagian Hasil dan Diskusi laporan. Setiap butir memuat angka, *insight*, dan
+batasannya.
+
+### Tabel 1. Ringkasan per periode (`output/ringkasan_periode.csv`)
+
+| Periode | Hari | Post | % post | Post/hari | Hash penulis | *Original* | *Reply* | *Quote* |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Periode 1 (1 Jul sampai 31 Agu) | 62 | 2.172 | 55,0 | 35,0 | 1.215 | 1.583 | 362 | 227 |
+| Periode 2 (1 sampai 20 Sep) | 20 | 886 | 22,4 | 44,3 | 623 | 635 | 144 | 107 |
+| Periode 3 (21 Sep sampai 25 Okt) | 35 | 890 | 22,5 | 25,4 | 675 | 505 | 282 | 59 |
+| Total | 117 | 3.948 | 100 | 33,7 | 2.299 | 2.723 | 788 | 393 |
+
+- *Insight:* Periode 2 paling padat per hari meski paling pendek. Periode 3 punya porsi *reply*
+  tertinggi (282 dari 890, 31,7%), sejalan dengan percakapan keluhan pencairan uang saku yang
+  berbentuk balasan ke akun bank dan Kemnaker.
+- Batasan: 44 post Periode 3 tidak punya `content_type`, jadi porsi *reply* di periode itu
+  dihitung dari 846 post yang jenisnya diketahui bila ingin tepat (282/846 = 33,3%).
+
+### Gambar 1. Post per minggu (`gambar/g1_post_mingguan.png`, `output/mingguan.csv`)
+
+- *Insight:* aktivitas naik bersama tahap pendaftaran. Minggu 13 Juli sampai 9 Agustus
+  (pendaftaran sampai pengumuman Batch I) berisi 382 sampai 503 post per minggu, lalu turun ke
+  sekitar 50 setelah magang dimulai. Pola yang sama berulang pada pendaftaran Batch 2 (373 post
+  pada minggu 31 Agustus). Lonjakan tertinggi, 594 post pada minggu 19 Oktober, bertepatan
+  dengan keluhan pencairan uang saku (lihat Tabel 3).
+- Batasan 1: panel bawah menunjukkan **50 dari 117 hari** terkena batas kolektor (Periode 1:
+  19 dari 62, Periode 2: **20 dari 20**, Periode 3: 11 dari 35). Pada minggu yang semua harinya
+  terkena batas, jumlah post adalah batas bawah. Periode 2 kemungkinan paling terpotong.
+- Batasan 2: tanggal 18 sampai 25 Oktober pernah diambil ulang dengan batas lebih tinggi (batang
+  oranye), jadi lonjakan 594 post sebagian bisa berasal dari cara pengambilan.
+- Batasan 3: minggu 29 Juni hanya berisi 5 hari data (batang abu-abu).
+- Kesimpulan yang aman: bentuk naik turunnya mengikuti jadwal program. Jangan membandingkan
+  tinggi batang antarperiode sebagai ukuran besarnya perhatian publik, dan jangan menyimpulkan
+  resistensi dari jumlah post.
+
+### Gambar 2. Sebaran like (`gambar/g2_like_periode.png`, `output/engagement_periode.csv`)
+
+| Periode | Median like | Q1 sampai Q3 | Rata-rata | Maks | Post tanpa like | Umur post saat metrik diambil (median) |
+|---|---:|---:|---:|---:|---:|---:|
+| Periode 1 | 15 | 4 sampai 126,5 | 281,1 | 38.038 | 0,5% | 89,6 hari |
+| Periode 2 | 40 | 5 sampai 374,5 | 852,0 | 181.174 | 0,3% | 47,3 hari |
+| Periode 3 | 1 | 0 sampai 6 | 76,5 | 10.056 | 47,1% | 4,6 hari |
+| Total | 10 | 3 sampai 108 | 363,1 | 181.174 | 11,0% | 75,7 hari |
+
+- *Insight:* *engagement* sangat timpang. Rata-rata jauh di atas median, dan 1% post teratas
+  memegang 38,1% (P1), 50,9% (P2), dan 60,6% (P3) dari seluruh like. Pakai median, bukan
+  rata-rata. Post Periode 2 punya median like tertinggi meski lebih muda dari Periode 1, tanda
+  bahwa sebagian post kritik kebijakan di periode itu menyebar luas.
+- Batasan utama: metrik diambil sekali pada 26 Oktober. Post Periode 3 baru berumur sekitar 5
+  hari, sehingga median like 1 terutama mencerminkan umur post, **bukan** minat yang rendah.
+  Jangan membandingkan *engagement* Periode 3 dengan periode lain.
+
+### Tabel 2. Hashtag (`output/hashtag_teratas.csv`)
+
+- Hashtag jarang dipakai: `#maganghub` hanya muncul di 430 post (10,9%) dan `#kemnaker` di 65
+  (1,6%). Analisis konten sebaiknya memakai teks, bukan hashtag.
+- `#2tahunkonkrit` (17 post) dan `#jagaindonesia` (14 post) hanya muncul di Periode 3. Keduanya
+  hashtag kampanye pemerintahan, sejalan dengan temuan konten kampanye terkoordinasi di TK2.
+  Hasil pemodelan topik perlu dicek apakah post ini membentuk topik sendiri.
+
+### Tabel 3. Istilah khas per periode (`output/istilah_pembeda_periode.csv`)
+
+Metode: *weighted log-odds* dengan prior Dirichlet informatif [Monroe, Colaresi, dan Quinn 2008].
+Setiap periode dibandingkan dengan gabungan dua periode lainnya. Frekuensi dihitung per post,
+prior memakai frekuensi seluruh korpus, dan hanya kata yang muncul di minimal 10 post yang
+dinilai. Tiga kata kueri (`maganghub`, `magang`, `hub`) dibuang. Nilai z di atas 1,96 berarti
+kata itu khas untuk periode tersebut.
+
+| Periode | Istilah paling khas (z) | Tema yang tampak |
+|---|---|---|
+| Periode 1 | merah (3,33), eligible (2,87), pantauloker (2,56), pengumuman (2,44), data (2,33), web (2,25), pddikti (2,25) | Kendala kelayakan akun dan data PDDikti saat pendaftaran |
+| Periode 2 | ro (*reach out*, 2,49), pasar (2,39), wawancara (2,17), gaji (1,92), apbn (1,91), lowongan (1,87), merusak (1,86) | Proses rekrutmen, lalu perdebatan dampak program ke gaji, APBN, dan lowongan kerja |
+| Periode 3 | cair (6,87), uang (5,78), saku (5,49), mandiri (5,20), konkrit (3,67), presiden (3,43), bank (3,38), bni (3,32), bri (3,29) | Keterlambatan pencairan uang saku lewat bank penyalur, serta konten kampanye |
+
+- *Insight:* fokus percakapan bergeser dari **akses** (lolos atau tidak) ke **kebijakan** (dampak
+  ke pasar kerja) lalu ke **pelaksanaan** (uang saku). Pergeseran ini perlu diuji
+  dengan BERTopic dan sentimen per periode untuk RQ3.
+- Batasan: ini analisis kata, bukan topik. Satu kata bisa punya beberapa makna, misalnya "merah"
+  untuk status akun yang belum lolos verifikasi. Daftar kata hanya petunjuk awal.
+
+## 6. Keputusan dan batasan yang perlu ditulis di laporan
+
+1. Dataset final 3.948 post, turun dari 4.263 post yang lolos filter TK2, karena akun lembaga
+   dikeluarkan. Tulis aturannya di Metodologi (bagian 3 di atas).
+2. Periode 3 paling banyak tersaring: hanya 48,2% post uniknya masuk dataset final, sedangkan
+   Periode 1 87,8% dan Periode 2 94,7%. Penyebab terbesarnya filter relevansi dan promosi TK2 (816
+   post) dan akun layanan bank (54 post). Komposisi Periode 3 karena itu paling bergantung pada keputusan filter.
+3. Cakupan pengambilan tidak merata antarhari (50 dari 117 hari terkena batas), sehingga volume
+   bukan ukuran perhatian publik.
+4. Metrik *engagement* diambil sekali dan dipengaruhi umur post.
+5. Hash penulis tidak sama dengan orang, terutama untuk akun *menfess*.
+6. Penelusuran akun lembaga berbasis pola dan pembacaan manual, jadi akun lembaga yang namanya
+   tidak biasa mungkin tersisa.
+
+## Rujukan
+
+Burt L. Monroe, Michael P. Colaresi, and Kevin M. Quinn. 2008. Fightin' Words: Lexical Feature
+Selection and Evaluation for Identifying the Content of Political Conflict. *Political Analysis*
+16, 4 (2008), 372–403. https://doi.org/10.1093/pan/mpn018

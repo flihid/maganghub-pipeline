@@ -20,3 +20,6 @@ __pycache__/
 
 # Snapshot preprocessing (salinan raw berisi username; dapat direkonstruksi dari manifest)
 data/interim/
+
+# TK3: teks anotasi dan cache embedding (privat)
+tk3/lokal/
