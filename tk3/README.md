@@ -67,7 +67,7 @@ Urutan seluruh TK3:
 | 1 | Dataset final dan deskriptif | `python tk3/01_data_deskriptif.py` | berkas TK2, `pengecualian.csv` | selesai |
 | 2 | Topik dan sentimen | `tk3/02_topik.py`, `tk3/03_sentimen.py` | `dataset_final.csv` | belum |
 | 3 | Gabungan hasil | `tk3/04_gabung.py` | keluaran langkah 2 | belum |
-| 4 | Evaluasi | `tk3/05_evaluasi.py` | label manual, keluaran langkah 2 | belum |
+| 4 | Evaluasi | `tk3/05_evaluasi.py` (lihat [bagian 8](#8-evaluasi-05_evaluasipy)) | label manual, keluaran langkah 2 | sebagian |
 
 Baris 2 sampai 4 dilengkapi beserta konfigurasi modelnya setelah analisis selesai.
 
@@ -297,6 +297,132 @@ setelah melihat hasil topik dan sentimen.
 5. Hash penulis tidak sama dengan orang, terutama untuk akun *menfess*.
 6. Penelusuran akun lembaga berbasis pola dan pembacaan manual, jadi akun lembaga yang namanya
    tidak biasa mungkin tersisa.
+
+## 8. Evaluasi (`05_evaluasi.py`)
+
+Skrip ini dipecah menjadi perintah terpisah karena tiap langkah menunggu pekerjaan manual.
+Langkah yang hanya boleh sekali (`sampel`, `isu-buat`, `kappa`, `kunci`) menolak berjalan ulang
+bila keluarannya sudah ada. Lembar kerja berisi teks hanya ditulis ke `tk3/lokal/`. Semua label
+dan penilaian diisi manusia; skrip hanya membuat lembar, memeriksa isian, dan menghitung.
+
+```powershell
+python tk3/05_evaluasi.py sampel             # 200 post acak, proporsional per periode, seed 42
+python tk3/05_evaluasi.py lembar-xlsx        # label_1.xlsx / label_2.xlsx berdropdown
+python tk3/05_evaluasi.py kappa              # Cohen's kappa dari label awal, sebelum diskusi
+python tk3/05_evaluasi.py kunci              # label final hasil diskusi -> anotasi_final.csv
+python tk3/05_evaluasi.py evaluasi           # butuh tk3/lokal/sentimen_per_post.csv
+python tk3/05_evaluasi.py baca-topik         # contoh topik + template evaluasi_topik.csv
+python tk3/05_evaluasi.py lembar-topik-xlsx  # baca_topik.xlsx berdropdown
+python tk3/05_evaluasi.py cek-topik          # ringkas penilaian topik -> evaluasi_topik.csv
+python tk3/05_evaluasi.py isu-buat           # 206 kandidat isu RQ1 dari pola kata kunci
+python tk3/05_evaluasi.py lembar-isu-xlsx    # baca_isu_rq1.xlsx berdropdown
+python tk3/05_evaluasi.py isu-gabung         # isian manual -> isu_rq1.csv
+```
+
+Dependensi: pandas, scikit-learn, dan openpyxl (untuk lembar `.xlsx`). Diuji di macOS dengan
+Python 3.12.11, pandas 3.1.0, scikit-learn 1.9.1, dan openpyxl 3.1.5.
+
+| Keluaran | Isi |
+|---|---|
+| `output/sampel_anotasi.csv` | `no,post_id,periode` untuk 200 post sampel (110/45/45) |
+| `output/kappa.csv` | Kesepakatan dan Cohen's kappa dua pelabel, dihitung sebelum diskusi |
+| `output/anotasi_final.csv` | Label awal kedua pelabel dan label final, per `post_id` |
+| `output/evaluasi_sentimen.csv` | Precision, recall, F1 per kelas, macro-F1, accuracy untuk model A, B, dan baseline |
+| `output/confusion_{a,b,baseline}.csv` | Baris = label manual, kolom = prediksi |
+| `output/sentimen_stance.csv` | Tabel silang sentimen × stance dari label manual (hanya sampel) |
+| `output/evaluasi_topik.csv` | Penilaian keterbacaan tiap topik dari 10 post acak |
+| `output/isu_rq1.csv` | Pengodean terarah tiga isu RQ1: `post_id,isu,cocok,stance` |
+
+### Label manual
+
+Dua pelabel mengisi sentimen (`positif`, `negatif`, `netral`, `campuran`, `ragu`) dan stance
+terhadap program (`mendukung`, `menolak`, `netral_tidak_jelas`, `tidak_berlaku`) secara terpisah
+untuk 200 post. Kappa dihitung dari label awal, lalu 56 post yang berbeda (63 sel) didiskusikan
+tanpa melihat prediksi model. Alasan tiap keputusan diskusi disimpan di lembar kerja lokal.
+
+| Label | n | Kesepakatan | Cohen's κ |
+|---|---:|---:|---:|
+| Sentimen | 200 | 79,5% | 0,712 |
+| Stance | 200 | 89,0% | 0,566 |
+
+Kappa stance lebih rendah walau kesepakatannya tinggi karena 177 dari 200 label final adalah
+`netral_tidak_jelas`; distribusi yang timpang menurunkan kappa. Ketidaksepakatan stance terbanyak
+ada di `tidak_berlaku` lawan `netral_tidak_jelas` (13 post).
+
+Label final: sentimen negatif 89, netral 46, positif 46, campuran 11, ragu 8; stance
+`netral_tidak_jelas` 177, `tidak_berlaku` 13, `menolak` 8, `mendukung` 2. Dari 89 post negatif,
+hanya 6 yang menolak program. Karena itu hasil sentimen dibaca sebagai **sentimen negatif**, bukan
+penolakan. TK1 merencanakan 500 post berlabel; yang dikerjakan 200 karena keterbatasan waktu.
+
+### Evaluasi model sentimen
+
+Metrik dihitung pada 181 post berlabel final positif, netral, atau negatif; 11 `campuran` dan
+8 `ragu` tidak masuk. Baseline selalu menebak kelas terbanyak di sampel (negatif).
+
+| Model | Macro-F1 | Accuracy | F1 negatif | Precision negatif | Recall negatif | F1 netral | F1 positif |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| A: `mdhugol/indonesia-bert-sentiment-classification` | 0,596 | 0,630 | 0,747 | 0,805 | 0,697 | 0,550 | 0,492 |
+| **B: `w11wo/indonesian-roberta-base-sentiment-classifier`** | **0,666** | **0,702** | **0,786** | 0,720 | 0,865 | 0,574 | 0,639 |
+| Baseline (selalu negatif) | 0,220 | 0,492 | 0,659 | 0,492 | 1,000 | 0 | 0 |
+
+Model B dipilih karena macro-F1-nya tertinggi, di atas batas kerja tim 0,60, dan mengungguli
+baseline. Cara membacanya:
+
+- **B cenderung memberi label negatif.** Pada sampel, B memprediksi 107 post negatif dari 89 yang
+  negatif menurut label manual (precision negatif 0,72); 13 post positif dan 17 post netral
+  dianggap negatif. Di seluruh data, B melabeli 2.146 dari 3.948 post (54,4%) negatif. Proporsi
+  negatif hasil model karena itu kemungkinan lebih tinggi dari proporsi sebenarnya.
+- **Kelas positif paling lemah:** recall 0,50, separuh post positif terlewat.
+- A dan B hanya sepakat pada 59,8% post di seluruh data, jadi pilihan model memengaruhi angka
+  sentimen secara nyata.
+- Skor B bisa sedikit terlalu optimistis karena sampel yang sama dipakai untuk memilih dan
+  mengevaluasi model, dan n tiap kelas kecil (46–89 post).
+
+Confusion matrix model B (baris = label manual, kolom = prediksi):
+
+| | negatif | netral | positif |
+|---|---:|---:|---:|
+| negatif | 77 | 11 | 1 |
+| netral | 17 | 27 | 2 |
+| positif | 13 | 10 | 23 |
+
+Prediksi dibuat dengan `03_sentimen.py --final` (batas 256 token; 13 teks terpotong di A dan
+16 di B). Kedua model dilatih pada SmSA, bukan data MagangHub.
+
+Dari 20 prediksi B yang salah (dipilih acak), pola utamanya: makna tersirat seperti keluhan
+retoris, sindiran, atau pujian bersyarat; kata atau emoji bernada negatif yang dipakai untuk lega,
+bercanda, atau sekadar melapor (mis. 😭, "gagal", "nganggur", negasi); dan doa atau harapan tanpa
+kata emosi. Pola ini sejalan dengan kecenderungan B memberi label negatif.
+
+### Evaluasi topik (setelan `leaf_80_reduksi`)
+
+Tiap topik dinilai dari 10 post acak (selain 5 post terdekat pusat topik).
+
+| Penilaian | Topik | n topik |
+|---|---|---:|
+| jelas | T1, T2, T3, T5, T7, T8, T12 | 7 |
+| campuran | T0, T4, T6, T10, T11 | 5 |
+| sulit dibaca | T9 (3 dari 10 post acak cocok) | 1 |
+
+Post acak yang cocok berkisar 3–10 dari 10 per topik; total 91 dari 130 (70%). T11 dan T12 berisi doa
+dan harapan yang hampir sama (beda T12 hanya kata "batch"), dan T0 tumpang tindih dengan T4, T11,
+dan T12. Nama T6 dan T9 diubah sesuai isinya. Alasan tiap penilaian ada di `output/evaluasi_topik.csv`.
+
+### Isu khusus RQ1 (pengodean terarah berbasis kata kunci)
+
+Pola kata kunci menghasilkan 206 pasangan post–isu dari 198 post. Semuanya dibaca manual.
+
+| Isu | Kandidat | Cocok | Tidak | Ragu | Stance (yang cocok): mendukung / menolak / netral_tidak_jelas |
+|---|---:|---:|---:|---:|---|
+| Kerja penuh waktu | 169 | 58 | 110 | 1 | 6 / 5 / 47 |
+| Substitusi | 25 | 11 | 13 | 1 | 1 / 8 / 2 |
+| Eksploitasi | 12 | 11 | 1 | 0 | 0 / 7 / 4 |
+| **Total** | **206** | **80** | **124** | **2** | **7 / 20 / 53** |
+
+Yang cocok berasal dari 79 post unik. Pola `penuh_waktu` paling sering salah tangkap (110 dari
+169), sedangkan hampir semua kandidat eksploitasi memang membahas isu itu. Post tanpa kata kunci
+tidak diperiksa, jadi angka ini **bukan prevalensi isu**. Post yang cocok menunjukkan persepsi
+atau klaim, bukan bukti bahwa substitusi atau eksploitasi terjadi.
 
 ## Rujukan
 

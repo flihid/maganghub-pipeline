@@ -1,0 +1,14 @@
+topic_id,penilaian,n_acak_cocok,n_acak_dibaca,alasan,usulan_nama
+0,campuran,6,10,6 dari 10 post acak cocok. Sisanya keluhan verifikasi dan web yang lebih pas di T2. Isinya juga tumpang tindih dengan doa di T11 dan T12,Reaksi umum dan harapan lolos
+1,jelas,7,10,"7 dari 10 post acak cocok. Isinya soal gaji, perilaku perusahaan, dan apakah peserta diserap. Topik ini paling banyak memuat debat substitusi dan eksploitasi untuk RQ1","Gaji, perusahaan, dan peluang kerja"
+2,jelas,7,10,"7 dari 10 post acak cocok. Hampir semuanya soal status merah, verifikasi wajah, dan eligibility. Yang tidak cocok hanya curhat pendek",Kendala web dan verifikasi akun
+3,jelas,10,10,"10 dari 10 post acak cocok. Semua tentang RO, psikotes, dan wawancara",Wawancara dan rekrutmen
+4,campuran,7,10,"7 dari 10 post acak cocok, tapi isinya mirip T0 (reaksi lolos dan tidak lolos). Ada juga pertanyaan syarat seperti SKL yang lebih pas di T6",Cerita dan reaksi seputar kelolosan
+5,jelas,10,10,"10 dari 10 post acak cocok. Semua menyebut batch, jadwal batch, atau rencana daftar di batch berikutnya",Minat dan info antarbatch
+6,campuran,5,10,"5 dari 10 post acak cocok. Kata ""alumni"" menarik post yang tidak membahas syarat, misalnya tanya-tanya ke alumni kampus atau soal umur","Syarat kelulusan, PDDikti, dan tanya alumni"
+7,jelas,9,10,"9 dari 10 post acak cocok. Isinya berita, jadwal resmi, dan promosi. Banyak yang memakai hashtag kampanye seperti #2TahunKonkrit dan #jagaindonesia, tapi hashtag saja tidak membuktikan akun terkoordinasi",Informasi dan promosi program
+8,jelas,9,10,"9 dari 10 post acak cocok. Isinya opini soal nasib lulusan baru, pengalaman kerja, dan dampak program ke pasar kerja",Pengalaman kerja dan kondisi lulusan baru
+9,sulit dibaca,3,10,"Hanya 3 dari 10 post acak yang soal menunggu pengumuman. Sisanya verifikasi, daftar kegagalan, keluhan loker magang, dan onboarding",Campuran: menunggu kabar dan keluhan proses
+10,campuran,5,10,"5 dari 10 post acak cocok. Post terdekat sangat jelas soal pencairan, tapi post acak ikut membawa soal potongan uang saku, lokasi, dan cerita lain",Pencairan uang saku
+11,campuran,6,10,6 dari 10 post acak cocok. Isinya hampir sama dengan T12 dan sebagian T0. Ada juga curhat tidak lolos yang bukan doa,Doa dan harapan diterima
+12,jelas,7,10,"7 dari 10 post acak cocok. Tapi isinya sama dengan T11, bedanya cuma ada kata ""batch"". Di laporan sebaiknya T11 dan T12 dibahas sebagai satu kelompok doa",Doa lolos dalam batch tertentu
